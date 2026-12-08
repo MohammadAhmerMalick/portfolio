@@ -1,0 +1,67 @@
+---
+import { Icon } from 'astro-icon/components'
+import Button from '@/components/ui/Button.astro'
+import Card from '@/components/ui/Card.astro'
+import Chip from '@/components/ui/Chip.astro'
+
+interface Props {
+  description: string
+  href: string
+  image?: string
+  index?: number
+  name: string
+  stack: readonly { icon: string; label: string }[]
+}
+
+const { description, href, image, index, name, stack } = Astro.props
+
+const number =
+  typeof index === 'number' ? String(index + 1).padStart(2, '0') : null
+---
+
+<Card class="h-full gap-0 p-0 sm:p-0" ringClass="hidden">
+  <div class="relative aspect-16/10 overflow-hidden bg-[#E8EEF4] text-sm font-medium tracking-wide text-[#3D4654]">
+    {image ? (
+      <img
+        src={image}
+        alt={`${name} website mockup`}
+        class="size-full object-cover object-top"
+        loading="lazy"
+        decoding="async"
+      />
+    ) : (
+      <div class="flex size-full items-center justify-center px-6 text-center" />
+    )}
+    {number ? (
+      <span class="absolute top-4 left-4 z-1 rounded-full border border-white/40 bg-black/35 px-3 py-1 text-xs font-semibold tracking-[0.14em] text-white backdrop-blur-sm">
+        {number}
+      </span>
+    ) : null}
+  </div>
+
+  <div class="flex flex-1 flex-col px-5 pt-5 pb-5 sm:px-6 sm:pt-6 sm:pb-6">
+    <h3 class="text-xl font-bold tracking-widest text-primary">
+      {name}
+    </h3>
+    <p class="mt-2 text-sm leading-6 text-muted-foreground">{description}</p>
+
+    <ul class="mt-auto flex w-full flex-wrap gap-2 pt-5">
+      {stack.map((item) => (
+        <Chip icon={item.icon} label={item.label} size="sm" />
+      ))}
+    </ul>
+
+    <Button
+      href={href}
+      label="Visit site"
+      variant="primary"
+      aria-label="Visit site"
+      target="_blank"
+      rel="noreferrer noopener"
+      class="mt-5"
+    >
+      Visit site
+      <Icon name="coolicons:arrow-right" class="size-4" aria-hidden="true" />
+    </Button>
+  </div>
+</Card>

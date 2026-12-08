@@ -1,0 +1,47 @@
+---
+import ProjectCard from '@/components/blocks/ProjectCard.astro'
+import SectionIntro from '@/components/blocks/SectionIntro.astro'
+import Container from '@/components/layout/Container.astro'
+import Layout from '@/components/layout/Layout.astro'
+import { projects } from '@/lib/content'
+---
+
+<Layout
+  title="Projects"
+  description="Selected production work by Mohammad Ahmer Malick — multi-country platforms built with Next.js, React, TypeScript, and modern web tooling."
+>
+  <main class="pt-10 pb-16 lg:pt-14 lg:pb-24">
+    <Container>
+      <div class="flex flex-col gap-10 lg:gap-12">
+        <div class="flex flex-col gap-6">
+  
+          <div class="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+            <SectionIntro
+              id="projects-title"
+              label="All Projects"
+              title="Work shipped in <span>Production</span>."
+            >
+              A closer look at platforms built for real markets — performance,
+              SEO, and day-to-day product workflows.
+            </SectionIntro>
+          </div>
+        </div>
+
+        <ul class="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+          {projects.map((project, index) => (
+            <li class="min-w-0">
+              <ProjectCard
+                name={project.name}
+                description={project.description}
+                href={project.href}
+                image={project.image}
+                stack={project.stack}
+                index={index}
+              />
+            </li>
+          ))}
+        </ul>
+      </div>
+    </Container>
+  </main>
+</Layout>

@@ -97,20 +97,48 @@ export const projects = [
   {
     description:
       'Multi-country car rental platform built from scratch with Next.js 15, React 19, TypeScript, and Tailwind. Lighthouse and Core Web Vitals improved from ~40% to ~91%, and the SEO score reached 100%.',
+    featured: true,
     href: 'https://autorent-me.com',
+    image: '/projects/autorent-mockup.png',
     name: 'AutoRent',
-    stack: ['Next.js', 'TypeScript', 'React', 'Tailwind CSS'],
-    tone: 'dark',
+    stack: [
+      { icon: 'nextjs', label: 'Next.js' },
+      { icon: 'typescript', label: 'TypeScript' },
+      { icon: 'react', label: 'React' },
+      { icon: 'tailwindcss', label: 'Tailwind CSS' },
+    ],
   },
   {
     description:
       'Enterprise car servicing platform across the UAE, Oman, the UK, and Qatar, with a real-time service tracking dashboard, document management, and CRM workflows.',
+    featured: true,
     href: 'https://servicemycar.com',
+    image: '/projects/service-my-car-mockup.png',
     name: 'ServiceMyCar.com',
-    stack: ['Next.js', 'React', 'Laravel', 'SQL'],
-    tone: 'light',
+    stack: [
+      { icon: 'nextjs', label: 'Next.js' },
+      { icon: 'react', label: 'React' },
+      { icon: 'laravel', label: 'Laravel' },
+      { icon: 'coolicons:database', label: 'SQL' },
+    ],
+  },
+  {
+    description:
+      'Italian canteen platform with student and player ordering, a stipend credit wallet, and an admin dashboard for orders, the menu, and account approvals.',
+    featured: true,
+    href: 'https://poolaster.com',
+    image: '/projects/poolaster-mockup.png',
+    name: 'Poolaster',
+    stack: [
+      { icon: 'nextjs', label: 'Next.js' },
+      { icon: 'typescript', label: 'TypeScript' },
+      { icon: 'react', label: 'React' },
+      { icon: 'postgresql', label: 'PostgreSQL' },
+    ],
   },
 ] as const
+
+export const featuredProjects = projects.filter((project) => project.featured)
 
 export const experience = [
   {

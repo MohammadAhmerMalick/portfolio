@@ -7,6 +7,8 @@ interface Props {
   href: string
   label: string
   variant?: 'primary' | 'secondary'
+  target?: string
+  rel?: string
 }
 
 const {
@@ -15,6 +17,8 @@ const {
   href,
   label,
   variant = 'primary',
+  target,
+  rel,
 } = Astro.props
 
 const base =
@@ -28,7 +32,7 @@ const variants = {
 const classes = cn(base, variants[variant], className)
 ---
 
-<a href={href} class={classes} download={download}>
+<a href={href} class={classes} download={download} target={target} rel={rel}>
   {label}
   <slot />
 </a>

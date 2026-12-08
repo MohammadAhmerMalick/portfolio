@@ -7,11 +7,11 @@ import { contact, contactChannels, hero, resumePath } from '@/lib/content'
 import { site } from '@/lib/site'
 
 const links = [
-  { href: '#services', icon: 'coolicons:layers', label: 'What I Do' },
-  { href: '#work', icon: 'coolicons:component', label: 'Work' },
-  { href: '#experience', icon: 'coolicons:kanban', label: 'Experience' },
-  { href: '#skills', icon: 'coolicons:file-code', label: 'Skills' },
-  { href: '#contact', icon: 'coolicons:mail', label: 'Contact' },
+  { href: '/#services', icon: 'coolicons:layers', label: 'What I Do' },
+  { href: '/#work', icon: 'coolicons:component', label: 'Work' },
+  { href: '/#experience', icon: 'coolicons:kanban', label: 'Experience' },
+  { href: '/#skills', icon: 'coolicons:file-code', label: 'Skills' },
+  { href: '/#contact', icon: 'coolicons:mail', label: 'Contact' },
 ] as const
 
 const quickLinks = contactChannels.filter((channel) =>
@@ -27,7 +27,7 @@ const quickLinks = contactChannels.filter((channel) =>
   <Container>
     <div class="flex h-17 items-center justify-between gap-4 lg:h-19">
       <a
-        href="#top"
+        href="/#top"
         aria-label={site.name}
         class="inline-flex min-w-0 items-center rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground"
       >
@@ -245,9 +245,11 @@ const setActive = () => {
   }
 
   for (const link of links) {
+    const href = link.getAttribute('href') ?? ''
+    const hash = href.includes('#') ? `#${href.split('#')[1]}` : href
     link.toggleAttribute(
       'data-active',
-      currentId !== '' && link.getAttribute('href') === `#${currentId}`
+      currentId !== '' && hash === `#${currentId}`
     )
   }
 }

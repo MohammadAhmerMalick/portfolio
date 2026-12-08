@@ -7,19 +7,39 @@ interface Props {
   class?: string
   icon?: string
   label: string
+  size?: 'sm' | 'md' | 'lg'
 }
 
-const { class: className = '', icon, label } = Astro.props
+const { class: className = '', icon, label, size = 'md' } = Astro.props
+
+const sizes = {
+  lg: {
+    chip: 'gap-2.5 rounded-md px-4 py-2.5 text-base',
+    icon: 'size-5',
+  },
+  md: {
+    chip: 'gap-2 rounded-md px-3 py-2 text-sm',
+    icon: 'size-4',
+  },
+  sm: {
+    chip: 'gap-1.5 rounded-sm px-2 py-1 text-[13px]',
+    icon: 'size-3',
+  },
+} as const
 
 const classes = cn(
-  'inline-flex py-2 items-center gap-2 rounded-md border bg-white px-3 font-medium text-sm',
+  'inline-flex items-center border bg-white font-medium',
+  sizes[size].chip,
   className
 )
 ---
 
 <li class={classes}>
   {icon ? (
-    <Icon name={resolveTechnologyIcon(icon)} class="size-4 shrink-0" />
+    <Icon
+      name={resolveTechnologyIcon(icon)}
+      class={cn(sizes[size].icon, 'shrink-0')}
+    />
   ) : null}
   {label}
 </li>

@@ -133,3 +133,29 @@ const jsonLdScript = JSON.stringify(jsonLd).replace(/</g, '\\u003c')
     <ScrollToTop />
   </body>
 </html>
+
+<style is:global>
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(
+        80% 50% at 50% -10%,
+        rgba(59, 130, 246, 0.15),
+        transparent 60%
+      ),
+      radial-gradient(
+        60% 40% at 100% 40%,
+        rgba(34, 211, 238, 0.06),
+        transparent 60%
+      ),
+      radial-gradient(
+        60% 40% at 0% 80%,
+        rgba(29, 78, 216, 0.08),
+        transparent 60%
+      );
+  }
+</style>

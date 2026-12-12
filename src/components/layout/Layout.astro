@@ -1,6 +1,7 @@
 ---
 import Header from '@/components/layout/Header.astro'
 import ScrollToTop from '@/components/layout/ScrollToTop.astro'
+import Contact from '@/components/sections/Contact.astro'
 import { site } from '@/lib/site'
 import '@/styles/global.css'
 
@@ -128,6 +129,7 @@ const jsonLdScript = JSON.stringify(jsonLd).replace(/</g, '\\u003c')
   <body class="text-foreground antialiased">
     <Header />
     <slot />
+    <Contact />
     <ScrollToTop />
   </body>
 </html>

@@ -1,0 +1,78 @@
+---
+import { Icon } from 'astro-icon/components'
+import SectionIntro from '@/components/blocks/SectionIntro.astro'
+import Container from '@/components/layout/Container.astro'
+import Layout from '@/components/layout/Layout.astro'
+
+const orbits = [
+  'inset-x-[14%] inset-y-[8%]',
+  'inset-x-[5%] inset-y-[16%]',
+  'inset-x-[25%] inset-y-[4%]',
+]
+---
+
+<Layout
+  title="Page not found"
+  description="The page you were looking for could not be found. Return to Mohammad Ahmer Malick's portfolio, projects, or contact section."
+  noindex
+>
+  <main class="isolate bg-background">
+    <section class="relative overflow-hidden py-10 lg:py-14">
+      <Container>
+        <div class="relative flex flex-col-reverse w-full md:grid items-center gap-6 md:grid-cols-2">
+          <div>
+            <SectionIntro
+              as="h1"
+              id="not-found-title"
+              label="Page not found"
+              title="Lost page. <span>Found engineer.</span>"
+            >
+              This route does not exist, but the important paths still do. Jump
+              back into the portfolio, view selected work, or open a direct
+              contact line.
+            </SectionIntro>
+
+            <div class="mt-8 flex flex-col gap-3 sm:flex-row justify-center md:justify-start">
+              <a
+                href="/"
+                class="group inline-flex min-h-12 items-center justify-center gap-2 rounded-md bg-primary px-6 font-semibold text-white shadow-xl shadow-slate-300 transition duration-300 hover:-translate-y-0.5 hover:bg-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
+              >
+                Back to home
+                <Icon name="coolicons:arrow-right" class="size-5" />
+              </a>
+              <a
+                href="/projects/"
+                class="group inline-flex min-h-12 items-center justify-center gap-2 rounded-md border border-slate-200 bg-white px-6 font-semibold text-primary shadow-lg shadow-slate-200/70 transition duration-300 hover:-translate-y-0.5 hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
+              >
+                View projects
+                <Icon
+                  name="coolicons:chevron-right"
+                  class="size-5 transition-transform duration-300 group-hover:translate-x-0.5"
+                />
+              </a>
+            </div>
+          </div>
+
+          <div
+            class="relative grid w-full flex-1 place-items-center px-5 py-8 md:min-h-64"
+            aria-hidden="true"
+          >
+            {orbits.map((orbit) => (
+              <div
+                class={`absolute rounded-full border border-dashed border-primary/16 ${orbit}`}
+              ></div>
+            ))}
+
+            <div class="relative grid w-[90%] grid-cols-3 gap-[clamp(0.4rem,1.4vw,1rem)] max-sm:w-full">
+              {['4', '0', '4'].map((digit) => (
+                <span class="grid min-h-[clamp(7rem,15vw,8rem)] place-items-center rounded-2xl border border-primary/12 bg-primary/3 font-heading text-[clamp(5rem,12vw,6rem)] leading-0 font-bold text-primary">
+                  {digit}
+                </span>
+              ))}
+            </div>
+          </div>
+        </div>
+      </Container>
+    </section>
+  </main>
+</Layout>

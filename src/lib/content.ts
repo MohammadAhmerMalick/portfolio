@@ -3,28 +3,19 @@ import { site } from '@/lib/site'
 export const resumePath = '/mohammad-ahmer-malick-cv.pdf'
 
 export const me = {
-  firstName: 'Mohammad',
-  getFullName: () => `${me.firstName} ${me.middleName} ${me.lastName}`,
   lastName: 'Malick',
   middleName: 'Ahmer',
-  title: 'Software Engineer',
 } as const
 
 export const hero = {
   availability: 'Immediately available',
   greeting: "Hello 👋, I'm",
-  headline: 'Full-stack Software Engineer',
   location: 'Based in the UAE',
-  locationDetail: 'Immediately available',
-  punchline: 'I build fast, user-focused and scalable applications.',
   summary:
-    'Full-stack Software Engineer with 7+ years of experience building high-performance web apps using React, Next.js, TypeScript and modern web technologies.',
-  yearsLabel: 'Years of experience',
-  yearsValue: '7+',
+    'Hire a full-stack engineer who can take your product from Figma to production. 7+ years with React, Next.js, and Node.js, based in the UAE.',
 } as const
 
 export {
-  deviconIconSlugs,
   heroTechnologyKeys,
   skillGroups,
   technologies,
@@ -33,53 +24,33 @@ export {
 export const services = [
   {
     description:
-      'Responsive, accessible interfaces with React, Next.js, Vue.js, and TypeScript across multi-country products.',
-    title: 'Frontend Development',
+      'You get a complete web app, from booking flows to payments and CMS. I built AutoRent this way.',
+    title: 'Launch your product from scratch',
   },
   {
     description:
-      'End-to-end product builds from scratch—booking flows, payments, CMS, and market-specific logic.',
-    title: 'Full-stack Engineering',
+      'I find what slows your pages down and fix it. On AutoRent, Core Web Vitals went from ~40% to ~91%, with an SEO score of 100%.',
+    title: 'Make your site faster',
   },
   {
     description:
-      'Cross-platform mobile experiences with React Native, aligned with the same product systems as the web.',
-    title: 'Mobile App Development',
+      'Hand me your Figma files and get responsive, production-ready Next.js or Nuxt pages.',
+    title: 'Turn your designs into a real product',
   },
   {
     description:
-      'Figma and Adobe XD prototypes translated into production-ready Next.js and Nuxt applications.',
-    title: 'UI/UX Design',
+      'Dashboards and CRM workflows that take over repetitive tasks. One I built removed 40% of a manual email-marketing workflow.',
+    title: 'Cut your team’s manual work',
   },
   {
     description:
-      'Clean, responsive layouts from Figma and PSD into React, Vue, and modern CSS systems.',
-    title: 'Web Design',
+      'Multi-language routing, local payment providers, and market-specific logic, so one codebase can serve several countries.',
+    title: 'Expand into new markets',
   },
   {
     description:
-      'Visual systems and brand-ready assets with Photoshop, Illustrator, and consistent UI foundations.',
-    title: 'Brand Identity',
-  },
-  {
-    description:
-      'Motion that supports usability—CSS animations, SVG, and Lottie micro-interactions.',
-    title: 'Interaction Design',
-  },
-  {
-    description:
-      'Lighthouse and Core Web Vitals raised from ~40% to ~91%, with an SEO score of 100%.',
-    title: 'Performance & SEO',
-  },
-  {
-    description:
-      'REST APIs, Node.js, Laravel, and data layers that power booking, CRM, and service workflows.',
-    title: 'Backend & APIs',
-  },
-  {
-    description:
-      'Real-time tracking dashboards, document management, and CRM automation for operations teams.',
-    title: 'Dashboards & CRM',
+      'Move an ageing codebase to React, Vue.js, or Next.js, so it is easier for your team to maintain.',
+    title: 'Modernize your legacy app',
   },
 ] as const
 

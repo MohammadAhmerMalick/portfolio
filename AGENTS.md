@@ -18,22 +18,22 @@ Personal site for Mohammad Ahmer Malick. Single-page portfolio for hiring manage
 - Availability: Immediately available
 - Experience: 7+ years
 - Email: mohammadahmermalick@gmail.com
-- Phone: +971 545149849
+- Phone: +92 3494941593
 - LinkedIn: https://www.linkedin.com/in/mohammadahmermalick
 - GitHub: https://github.com/MohammadAhmerMalick
 - Photo: none. Do not use a portrait or a photo placeholder.
 
-Hero headline: Full-stack Software Engineer.
+Hero headline: I build web apps that load fast and are ready to rank.
 
-Hero summary: I build performant, scalable web applications with React, Next.js, and Node.js. Based in the United Arab Emirates and immediately available.
+Hero summary: Hire a full-stack engineer who can take your product from Figma to production. 7+ years with React, Next.js, and Node.js, based in the UAE.
 
 ## Pages
 
 One page, in this order: Navigation, Hero, Stats, Featured projects, Experience, Skills, Contact and footer. Do not add a testimonials section. Do not add an education section.
 
-Navigation: initials or name, links to Work, Experience, Skills, and Contact, plus a "Download resume" button.
+Navigation: initials or name, links to Services, Work, Experience, Skills, and Contact, plus a "Download resume" button.
 
-Hero: availability badge, headline, two-line summary, "View my work" and "Download resume" buttons, and two floating stat cards. No personal photo.
+Hero: availability badge, headline, two-line summary, "See the results" and "Download resume" buttons, and two floating stat cards. No personal photo.
 
 Stats that are real: 7+ years, markets UAE / Oman / UK / Qatar, Core Web Vitals ~91%, SEO score 100%. The fourth stat stays [PROJECTS SHIPPED] until a real number is provided. Do not invent a project count or a user count.
 
@@ -70,6 +70,12 @@ Only these two. Project previews stay [PROJECT SCREENSHOT] until real images are
 ## Placeholders still open
 
 [PROJECT SCREENSHOT], [PROJECTS SHIPPED]
+
+## Formatting
+
+- Do not run `biome check --write`, `biome format`, `pnpm format`, `pnpm biome`, Prettier, or any other formatter or auto-fixer on files.
+- Only change the lines the task needs. Leave the surrounding code formatted as it is.
+- If lint or format warnings come up, mention them instead of auto-fixing them.
 
 ## Development
 

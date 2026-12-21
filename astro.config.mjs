@@ -27,6 +27,7 @@ export default defineConfig({
           'linkedin',
           'github',
           'mail',
+          'chat',
           'copy',
           'check',
           ...cooliconTechSlugs,

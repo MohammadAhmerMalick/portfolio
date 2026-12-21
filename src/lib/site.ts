@@ -3,6 +3,7 @@ export const site = {
   description:
     'Full-stack Software Engineer building performant, scalable web applications with React, Next.js, and Node.js. Based in the United Arab Emirates and immediately available.',
   email: 'mohammadahmermalick@gmail.com',
+  gist: 'https://gist.github.com/MohammadAhmerMalick',
   github: 'https://github.com/MohammadAhmerMalick',
   jobTitle: 'Full-stack Software Engineer',
   locale: 'en_US',

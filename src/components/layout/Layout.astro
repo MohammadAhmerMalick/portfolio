@@ -1,5 +1,6 @@
 ---
 import Header from '@/components/layout/Header.astro'
+import QuickContact from '@/components/layout/QuickContact.astro'
 import ScrollToTop from '@/components/layout/ScrollToTop.astro'
 import Contact from '@/components/sections/Contact.astro'
 import { site } from '@/lib/site'
@@ -130,6 +131,7 @@ const jsonLdScript = JSON.stringify(jsonLd).replace(/</g, '\\u003c')
     <Header />
     <slot />
     <Contact />
+    <QuickContact />
     <ScrollToTop />
   </body>
 </html>

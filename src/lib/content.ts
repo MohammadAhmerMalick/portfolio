@@ -201,6 +201,7 @@ export const experience = [
 
 export const contact = {
   email: site.email,
+  gist: site.gist,
   github: site.github,
   linkedin: 'https://www.linkedin.com/in/mohammadahmermalick',
   phoneDisplay: '+971 545149849',
@@ -212,7 +213,6 @@ export const contactChannels = [
   {
     detail: contact.email,
     external: false,
-    featured: true,
     href: `mailto:${contact.email}`,
     icon: 'coolicons:mail',
     label: 'Email',
@@ -220,7 +220,6 @@ export const contactChannels = [
   {
     detail: contact.phoneDisplay,
     external: true,
-    featured: false,
     href: contact.whatsappHref,
     icon: 'coolicons:whatsapp',
     label: 'WhatsApp',
@@ -228,7 +227,6 @@ export const contactChannels = [
   {
     detail: contact.phoneDisplay,
     external: false,
-    featured: false,
     href: contact.phoneHref,
     icon: 'coolicons:phone-call',
     label: 'Call',
@@ -236,7 +234,6 @@ export const contactChannels = [
   {
     detail: 'mohammadahmermalick',
     external: true,
-    featured: false,
     href: contact.linkedin,
     icon: 'coolicons:linkedin',
     label: 'LinkedIn',
@@ -244,9 +241,24 @@ export const contactChannels = [
   {
     detail: 'MohammadAhmerMalick',
     external: true,
-    featured: false,
     href: contact.github,
     icon: 'coolicons:github',
     label: 'GitHub',
+  },
+] as const
+
+export const quickContactLinks = [
+  ...contactChannels,
+  {
+    external: true,
+    href: contact.gist,
+    icon: 'coolicons:file-code',
+    label: 'GitHub Gist',
+  },
+  {
+    external: false,
+    href: '/#contact',
+    icon: 'coolicons:chat',
+    label: 'Contact',
   },
 ] as const

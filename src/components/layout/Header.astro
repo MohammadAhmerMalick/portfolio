@@ -3,7 +3,7 @@ import { Icon } from 'astro-icon/components'
 import Container from '@/components/layout/Container.astro'
 import SkipToContent from '@/components/layout/SkipToContent.astro'
 import Button from '@/components/ui/Button.astro'
-import { contact, contactChannels, hero, resumePath } from '@/lib/content'
+import { contact, quickContactLinks, resumePath } from '@/lib/content'
 import { site } from '@/lib/site'
 
 const links = [
@@ -14,8 +14,8 @@ const links = [
   { href: '/#contact', icon: 'coolicons:mail', label: 'Contact' },
 ] as const
 
-const quickLinks = contactChannels.filter((channel) =>
-  ['Email', 'LinkedIn', 'GitHub', 'WhatsApp'].includes(channel.label)
+const quickLinks = quickContactLinks.filter((channel) =>
+  ['Email', 'LinkedIn', 'GitHub', 'GitHub Gist', 'WhatsApp'].includes(channel.label)
 )
 ---
 

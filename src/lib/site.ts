@@ -12,7 +12,7 @@ export const site = {
     'https://github.com/MohammadAhmerMalick',
     'https://www.linkedin.com/in/mohammadahmermalick',
   ],
-  telephone: '+971545149849',
+  telephone: '+923494941593',
   themeColor: '#F5F6F8',
   title: 'Mohammad Ahmer Malick | Full-stack Software Engineer',
   url: 'https://www.mohammadahmermalick.com',

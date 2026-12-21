@@ -204,7 +204,7 @@ export const contact = {
   gist: site.gist,
   github: site.github,
   linkedin: 'https://www.linkedin.com/in/mohammadahmermalick',
-  phoneDisplay: '+971 545149849',
+  phoneDisplay: site.telephone,
   phoneHref: `tel:${site.telephone}`,
   whatsappHref: `https://wa.me/${site.telephone.replace(/\D/g, '')}`,
 } as const

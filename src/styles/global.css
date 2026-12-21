@@ -125,4 +125,42 @@
   html {
     @apply font-sans;
   }
+
+  /* Scrollbars: slim, rounded thumb on a light track, accent on hover */
+  ::-webkit-scrollbar {
+    width: 12px;
+    height: 12px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  html::-webkit-scrollbar-track {
+    background: #f5f6f8;
+  }
+  ::-webkit-scrollbar-thumb {
+    background-color: var(--color-slate-400);
+    border: 3px solid transparent;
+    border-radius: 9999px;
+    background-clip: padding-box;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: var(--color-slate-700);
+  }
+  ::-webkit-scrollbar-thumb:active {
+    background-color: var(--color-brand);
+  }
+  ::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+
+  /* Firefox (no ::-webkit-scrollbar support) */
+  @supports not selector(::-webkit-scrollbar) {
+    * {
+      scrollbar-width: thin;
+      scrollbar-color: var(--color-slate-300) transparent;
+    }
+    html {
+      scrollbar-color: var(--color-slate-300) #f5f6f8;
+    }
+  }
 }

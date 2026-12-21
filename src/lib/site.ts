@@ -1,7 +1,7 @@
 export const site = {
   author: 'Mohammad Ahmer Malick',
   description:
-    'Hire a full-stack software engineer to build fast, scalable web apps with React, Next.js, and Node.js. Based in the UAE and immediately available.',
+    'Hire a full-stack software engineer to build fast, scalable web apps with React, Next.js, and Node.js. Immediately available for opportunities worldwide.',
   email: 'mohammadahmermalick@gmail.com',
   gist: 'https://gist.github.com/MohammadAhmerMalick',
   github: 'https://github.com/MohammadAhmerMalick',

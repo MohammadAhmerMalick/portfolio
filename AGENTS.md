@@ -14,7 +14,7 @@ Personal site for Mohammad Ahmer Malick. Single-page portfolio for hiring manage
 
 - Name: Mohammad Ahmer Malick
 - Role: Full-stack Software Engineer
-- Location: United Arab Emirates
+- Location: Not tied to a country. Do not state a current location. Open to opportunities worldwide.
 - Availability: Immediately available
 - Experience: 7+ years
 - Email: mohammadahmermalick@gmail.com
@@ -25,7 +25,7 @@ Personal site for Mohammad Ahmer Malick. Single-page portfolio for hiring manage
 
 Hero headline: I build web apps that load fast and are ready to rank.
 
-Hero summary: Hire a full-stack engineer who can take your product from Figma to production. 7+ years with React, Next.js, and Node.js, based in the UAE.
+Hero summary: Hire a full-stack engineer who can take your product from Figma to production. 7+ years with React, Next.js, and Node.js, open to opportunities worldwide.
 
 ## Pages
 

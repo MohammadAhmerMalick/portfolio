@@ -10,9 +10,9 @@ export const me = {
 export const hero = {
   availability: 'Immediately available',
   greeting: "Hello 👋, I'm",
-  location: 'Based in the UAE',
+  location: 'Open to opportunities worldwide',
   summary:
-    'Hire a full-stack engineer who can take your product from Figma to production. 7+ years with React, Next.js, and Node.js, based in the UAE.',
+    'Hire a full-stack engineer who can take your product from Figma to production. 7+ years with React, Next.js, and Node.js, open to opportunities worldwide.',
 } as const
 
 export {

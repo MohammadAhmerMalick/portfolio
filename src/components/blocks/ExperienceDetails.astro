@@ -3,7 +3,7 @@ import Card from '@/components/ui/Card.astro'
 import { experience } from '@/lib/content'
 ---
 
-<div class="grid min-h-72" data-experience-details>
+<div class="hidden min-h-72 lg:grid" data-experience-details>
   {experience.map((exp, index) => (
     <div
       class="experience-panel col-start-1 row-start-1 transition-opacity duration-300 ease-out"

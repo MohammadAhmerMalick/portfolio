@@ -33,12 +33,12 @@ const quickLinks = quickContactLinks.filter((channel) =>
       >
         <span>
           <span
-            class="block truncate font-heading text-xl leading-none font-semibold text-primary"
+            class="block truncate font-heading text-lg leading-none font-semibold text-primary min-[360px]:text-xl"
           >
             {site.name}
           </span>
           <span
-            class="mt-1 block text-sm leading-none font-medium tracking-[.15em] text-secondary/80"
+            class="mt-1 block text-xs leading-none font-medium tracking-[.08em] text-secondary/80 min-[360px]:text-sm min-[360px]:tracking-[.15em]"
           >
             {site.jobTitle}
           </span>
@@ -53,7 +53,7 @@ const quickLinks = quickContactLinks.filter((channel) =>
                 <a
                   href={link.href}
                   data-nav
-                  class="group relative inline-flex items-center rounded px-3 py-2 text-sm font-medium text-primary transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground data-active:text-foreground"
+                  class="group relative inline-flex min-h-11 items-center rounded px-3 py-2 text-sm font-medium text-primary transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground data-active:text-foreground"
                 >
                   {link.label}
                   <span class="absolute inset-x-3 bottom-1.5 h-0.5 origin-center scale-x-0 rounded-full bg-primary transition-transform duration-300 group-data-active:scale-x-100" />

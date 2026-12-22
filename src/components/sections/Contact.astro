@@ -49,10 +49,10 @@ const secondaryChannels = contactChannels.filter(
           </p>
           <a
             href={`mailto:${contact.email}`}
-            class="group mt-4 block break-all font-heading text-3xl sm:text-4xl md:5xl font-bold leading-[1.1] tracking-tight focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+            class="group mt-4 block wrap-anywhere font-heading text-2xl sm:text-4xl lg:text-4xl font-bold leading-[1.1] tracking-tight focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
           >
             <span class="underline-offset-4 group-hover:underline">
-              {contact.email}
+              {contact.email.split('@')[0]}<wbr />@{contact.email.split('@')[1]}
             </span>
           </a>
           <div class="flex justify-between gap-3 items-end flex-wrap">

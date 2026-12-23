@@ -1,3 +1,6 @@
+import autorentMockup from '@/assets/projects/autorent-mockup.png'
+import poolasterMockup from '@/assets/projects/poolaster-mockup.png'
+import serviceMyCarMockup from '@/assets/projects/service-my-car-mockup.png'
 import { site } from '@/lib/site'
 
 export const resumePath = '/resume-mohammad-ahmer-malick.pdf'
@@ -70,7 +73,7 @@ export const projects = [
       'Multi-country car rental platform built from scratch with Next.js 15, React 19, TypeScript, and Tailwind. Lighthouse and Core Web Vitals improved from ~40% to ~91%, and the SEO score reached 100%.',
     featured: true,
     href: 'https://autorent-me.com',
-    image: '/projects/autorent-mockup.png',
+    image: autorentMockup,
     name: 'AutoRent',
     stack: [
       { icon: 'nextjs', label: 'Next.js' },
@@ -84,7 +87,7 @@ export const projects = [
       'Enterprise car servicing platform across the UAE, Oman, the UK, and Qatar, with a real-time service tracking dashboard, document management, and CRM workflows.',
     featured: true,
     href: 'https://servicemycar.com',
-    image: '/projects/service-my-car-mockup.png',
+    image: serviceMyCarMockup,
     name: 'ServiceMyCar.com',
     stack: [
       { icon: 'nextjs', label: 'Next.js' },
@@ -98,7 +101,7 @@ export const projects = [
       'Italian canteen platform with student and player ordering, a stipend credit wallet, and an admin dashboard for orders, the menu, and account approvals.',
     featured: true,
     href: 'https://poolaster.com',
-    image: '/projects/poolaster-mockup.png',
+    image: poolasterMockup,
     name: 'Poolaster',
     stack: [
       { icon: 'nextjs', label: 'Next.js' },

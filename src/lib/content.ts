@@ -1,6 +1,6 @@
 import { site } from '@/lib/site'
 
-export const resumePath = '/mohammad-ahmer-malick-cv.pdf'
+export const resumePath = '/resume-mohammad-ahmer-malick.pdf'
 
 export const me = {
   lastName: 'Malick',

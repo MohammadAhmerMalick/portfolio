@@ -11,11 +11,91 @@ const { title = '' }: Props = Astro.props
 const technologiesItems = heroTechnologyKeys.flatMap(
   (key) => technologies[key].items
 )
+
+// Mobile: split into rows that scroll as a marquee instead of a tall wrapped list
+const rowCount = 3
+const rows = Array.from({ length: rowCount }, (_, row) =>
+  technologiesItems.filter((_, index) => index % rowCount === row)
+)
 ---
 
 {title && <p class="text-left font-semibold uppercase">{title}</p>}
-<ul class="flex flex-wrap justify-center gap-2 mt-4">
+<ul class="mt-4 hidden flex-wrap justify-center gap-2 md:flex">
   {technologiesItems.map((item) => (
     <Chip icon={item.icon} label={item.label} />
   ))}
 </ul>
+
+<div class="mt-4 flex flex-col gap-2 md:hidden">
+  {rows.map((row, rowIndex) => (
+    <div class="marquee-row overflow-hidden py-0.5">
+      <div
+        class="marquee-track flex w-max"
+        style={`--marquee-duration: ${row.length * 3}s`}
+        data-reverse={rowIndex % 2 === 1 ? '' : undefined}
+      >
+        {[0, 1].map((copy) => (
+          <ul
+            class="marquee-copy flex shrink-0 gap-2 pr-2"
+            aria-hidden={copy === 1 ? 'true' : undefined}
+          >
+            {row.map((item) => (
+              <Chip icon={item.icon} label={item.label} />
+            ))}
+          </ul>
+        ))}
+      </div>
+    </div>
+  ))}
+</div>
+
+<style>
+  .marquee-row {
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      black 8%,
+      black 92%,
+      transparent
+    );
+  }
+
+  .marquee-track {
+    animation: marquee var(--marquee-duration, 45s) linear infinite;
+  }
+
+  .marquee-track[data-reverse] {
+    animation-direction: reverse;
+  }
+
+  .marquee-row:hover .marquee-track,
+  .marquee-row:active .marquee-track {
+    animation-play-state: paused;
+  }
+
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .marquee-row {
+      overflow-x: auto;
+      mask-image: none;
+      scrollbar-width: none;
+    }
+
+    .marquee-row::-webkit-scrollbar {
+      display: none;
+    }
+
+    .marquee-track {
+      animation: none;
+    }
+
+    .marquee-copy[aria-hidden='true'] {
+      display: none;
+    }
+  }
+</style>

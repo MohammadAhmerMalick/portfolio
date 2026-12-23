@@ -78,24 +78,4 @@ const rows = Array.from({ length: rowCount }, (_, row) =>
       transform: translateX(-50%);
     }
   }
-
-  @media (prefers-reduced-motion: reduce) {
-    .marquee-row {
-      overflow-x: auto;
-      mask-image: none;
-      scrollbar-width: none;
-    }
-
-    .marquee-row::-webkit-scrollbar {
-      display: none;
-    }
-
-    .marquee-track {
-      animation: none;
-    }
-
-    .marquee-copy[aria-hidden='true'] {
-      display: none;
-    }
-  }
 </style>

@@ -1,5 +1,6 @@
 // @ts-check
 
+import sitemap from '@astrojs/sitemap'
 import tailwindcss from '@tailwindcss/vite'
 import { defineConfig } from 'astro/config'
 import icon from 'astro-icon'
@@ -34,6 +35,9 @@ export default defineConfig({
         ],
         devicon: [...deviconIconSlugs],
       },
+    }),
+    sitemap({
+      filter: (page) => !new URL(page).pathname.startsWith('/404'),
     }),
   ],
   site: site.url,

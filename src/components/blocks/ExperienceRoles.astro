@@ -18,7 +18,16 @@ import { experience } from '@/lib/content'
                   {role.company}
                 </p>
                 <h3 class="mt-0.5 font-bold font-heading text-lg tracking-tight transition-colors duration-300 group-hover:text-white group-data-active:text-white">
-                  {role.role}
+                  <button
+                    type="button"
+                    id={`experience-role-${index}`}
+                    class="text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground group-hover:focus-visible:outline-white group-data-active:focus-visible:outline-white"
+                    aria-controls={`experience-panel-${index}`}
+                    aria-expanded={index === 0 ? 'true' : 'false'}
+                    data-experience-button
+                  >
+                    {role.role}
+                  </button>
                 </h3>
               </div>
             </div>

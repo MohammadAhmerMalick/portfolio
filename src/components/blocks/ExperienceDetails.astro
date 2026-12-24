@@ -5,8 +5,11 @@ import { experience } from '@/lib/content'
 
 <div class="hidden min-h-72 lg:grid" data-experience-details>
   {experience.map((exp, index) => (
-    <div
+    <section
       class="experience-panel col-start-1 row-start-1 transition-opacity duration-300 ease-out"
+      id={`experience-panel-${index}`}
+      aria-labelledby={`experience-role-${index}`}
+      inert={index !== 0}
       data-experience-panel
       data-index={index}
       data-active={index === 0 ? '' : undefined}
@@ -26,9 +29,9 @@ import { experience } from '@/lib/content'
               </span>
               <div class="min-w-0">
                 <p class="font-semibold text-sm tracking-wide">{exp.company}</p>
-                <h3 class="mt-0.5 font-bold font-heading text-2xl tracking-tight sm:text-3xl">
+                <p class="mt-0.5 font-bold font-heading text-2xl tracking-tight sm:text-3xl">
                   {exp.role}
-                </h3>
+                </p>
               </div>
             </div>
             <p class="font-medium text-xs leading-relaxed sm:text-right sm:text-sm">
@@ -50,7 +53,7 @@ import { experience } from '@/lib/content'
           </ul>
         </div>
       </Card>
-    </div>
+    </section>
   ))}
 </div>
 

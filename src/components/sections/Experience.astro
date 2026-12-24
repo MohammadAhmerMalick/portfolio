@@ -44,19 +44,28 @@ if (section) {
       const isActive = Number(panel.dataset.index) === index
       panel.toggleAttribute('data-active', isActive)
       panel.setAttribute('aria-hidden', String(!isActive))
+      panel.inert = !isActive
     }
 
     for (const trigger of triggers) {
       const isActive = Number(trigger.dataset.index) === index
       const card = trigger.querySelector<HTMLElement>('[data-experience-card]')
       card?.toggleAttribute('data-active', isActive)
+      trigger
+        .querySelector<HTMLElement>('[data-experience-button]')
+        ?.setAttribute('aria-expanded', String(isActive))
     }
   }
 
   for (const trigger of triggers) {
+    const index = Number(trigger.dataset.index)
+    const button = trigger.querySelector<HTMLElement>('[data-experience-button]')
+
     trigger.addEventListener('pointerenter', () => {
-      setActive(Number(trigger.dataset.index))
+      setActive(index)
     })
+    button?.addEventListener('focus', () => setActive(index))
+    button?.addEventListener('click', () => setActive(index))
   }
 }
 </script>

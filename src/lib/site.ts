@@ -8,6 +8,12 @@ export const site = {
   jobTitle: 'Full-stack Software Engineer',
   locale: 'en_US',
   name: 'Mohammad Ahmer Malick',
+  ogImage: {
+    alt: 'Mohammad Ahmer Malick, Full-stack Software Engineer: I build web apps that load fast and are ready to rank.',
+    height: 630,
+    src: '/og-image.png',
+    width: 1200,
+  },
   sameAs: [
     'https://github.com/MohammadAhmerMalick',
     'https://www.linkedin.com/in/mohammadahmermalick',

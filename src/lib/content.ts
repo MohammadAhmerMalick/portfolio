@@ -57,16 +57,6 @@ export const services = [
   },
 ] as const
 
-export const stats = [
-  { label: 'Years of experience', value: '7+' },
-  {
-    label: 'Markets: UAE, Oman, UK, Qatar',
-    value: '4',
-  },
-  { label: 'Core Web Vitals', value: '~91%' },
-  { label: 'Projects shipped', value: '[PROJECTS SHIPPED]' },
-] as const
-
 export const projects = [
   {
     description:

@@ -1,0 +1,29 @@
+# The one public entry point of the server. Every project joins the "edge"
+# network and gets a block in conf/Caddyfile.
+name: edge
+
+services:
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp" # HTTP/3
+    volumes:
+      # Mount the folder, not the file: git replaces files on pull, and a
+      # single-file mount would keep showing the old one.
+      - ./conf:/etc/caddy:ro
+      # Certificates. Do not delete this volume.
+      - caddy_data:/data
+      - caddy_config:/config
+    networks:
+      - edge
+
+networks:
+  edge:
+    name: edge
+
+volumes:
+  caddy_data:
+  caddy_config:

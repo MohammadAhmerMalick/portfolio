@@ -1,14 +1,26 @@
 # Portfolio
 
-Personal site for Mohammad Ahmer Malick. Single-page portfolio for hiring managers and clients. Use only the facts in this file. Leave unknown values as the placeholders below. Do not invent statistics, clients, testimonials, certifications, or a third project. Do not add a personal photo.
+Personal site for Mohammad Ahmer Malick, aimed at hiring managers and clients. The site has more than one page and will gain more.
+
+## Content rules
+
+- Site copy lives in code, and the code is the source of truth:
+  - Identity and default SEO copy: `src/lib/site.ts`
+  - Hero, services, projects, experience, and contact links: `src/lib/content.ts`
+  - Skills and technology icons: `src/lib/technologies.ts`
+- The owner adds facts over time (experience bullets, skills, projects, links). Keep what is there. Do not remove content because it is missing from this file.
+- Do not invent statistics, clients, testimonials, certifications, project counts, or user counts. Ask the owner for any new fact.
+- Do not add a personal photo or a photo placeholder.
+- Do not add a testimonials or an education section.
+- Do not use emojis as technology or skill icons. Use the Iconify sets in `astro.config.mjs` (devicon, coolicons).
 
 ## Stack
 
 - Astro 7, Tailwind CSS 4, Biome
-- Identity and default SEO copy: `src/lib/site.ts`
-- Document head (title, description, canonical, Open Graph, Twitter, JSON-LD): `src/components/layout/Layout.astro`
+- Document head (title, description, canonical, Open Graph, Twitter, JSON-LD, favicons): `src/components/layout/Layout.astro`
 - Public origin: `https://www.mohammadahmermalick.com` (no trailing slash in `site` config). Homepage: `https://www.mohammadahmermalick.com/`
 - `astro.config.mjs` sets Astro `site` from `site.url`
+- Project images live in `src/assets/projects/` and render through Astro `<Picture>` (AVIF with WebP fallback). Do not put them in `public/`.
 
 ## Identity
 
@@ -18,10 +30,10 @@ Personal site for Mohammad Ahmer Malick. Single-page portfolio for hiring manage
 - Availability: Immediately available
 - Experience: 7+ years
 - Email: mohammadahmermalick@gmail.com
-- Phone: +92 3494941593
+- Phone and WhatsApp: +92 3494941593
 - LinkedIn: https://www.linkedin.com/in/mohammadahmermalick
 - GitHub: https://github.com/MohammadAhmerMalick
-- Photo: none. Do not use a portrait or a photo placeholder.
+- GitHub Gist: https://gist.github.com/MohammadAhmerMalick
 
 Hero headline: I build web apps that load fast and are ready to rank.
 
@@ -29,47 +41,41 @@ Hero summary: Hire a full-stack engineer who can take your product from Figma to
 
 ## Pages
 
-One page, in this order: Navigation, Hero, Stats, Featured projects, Experience, Skills, Contact and footer. Do not add a testimonials section. Do not add an education section.
+- `/` (homepage), in this order: Navigation, Hero, Services, Featured projects (Work), Experience, Skills, Contact and footer. A quick-contact menu and a scroll-to-top button sit on every page.
+- `/projects`: all projects.
+- `404`: not-found page, `noindex`.
+- New pages go in `src/pages/` and use `Layout.astro` with their own `title` and `description`.
 
-Navigation: initials or name, links to Services, Work, Experience, Skills, and Contact, plus a "Download resume" button.
+Navigation: name and role, links to Services, Work, Experience, Skills, and Contact, plus a "Download resume" button.
 
-Hero: availability badge, headline, two-line summary, "See the results" and "Download resume" buttons, and two floating stat cards. No personal photo.
+Hero: greeting line, headline, summary, "See the results" and "Download resume" buttons, a highlights carousel with two floating stat cards, and a technologies row. No personal photo.
 
-Stats that are real: 7+ years, markets UAE / Oman / UK / Qatar, Core Web Vitals ~91%, SEO score 100%. The fourth stat stays [PROJECTS SHIPPED] until a real number is provided. Do not invent a project count or a user count.
+Real numbers for stats and highlights: 7+ years, 4 markets (UAE, Oman, UK, Qatar), Core Web Vitals ~40% to ~91%, SEO score 100%, 40% less manual work (email-marketing dashboard).
 
 ## Projects
 
-Only these two. Project previews stay [PROJECT SCREENSHOT] until real images are provided.
-
 - AutoRent (https://autorent-me.com): multi-country car rental platform built from scratch with Next.js 15, React 19, TypeScript, and Tailwind. Lighthouse and Core Web Vitals improved from ~40% to ~91%, and the SEO score reached 100%.
 - ServiceMyCar.com (https://servicemycar.com): enterprise car servicing platform across the UAE, Oman, the UK, and Qatar, with a real-time service tracking dashboard, document management, and CRM workflows.
+- Poolaster (https://poolaster.com): Italian canteen platform with student and player ordering, a stipend credit wallet, and an admin dashboard for orders, the menu, and account approvals.
 
 ## Experience
 
-- Full Stack Developer, Service My Car, Dubai, UAE, Jan 2023 – Jul 2026. Built AutoRent from scratch and raised Lighthouse and Core Web Vitals from ~40% to ~91%, with an SEO score of 100%.
-- Full Stack Developer, Denovers, Remote International, Dec 2021 – Dec 2022. Turned Figma prototypes into production-ready Next.js and Nuxt applications for international clients.
-- Front End Developer, Phoenix Technologies, Pakistan, May 2021 – Nov 2021. Rebuilt legacy projects in React and Vue.js with cross-browser support across Chrome, Safari, Firefox, and Edge.
-- Web Developer, Bizz World Communications, Pakistan, Aug 2019 – Jan 2021. Built an email-marketing automation dashboard that removed 40% of the manual workflow.
+Roles, newest first. Detailed bullets are in `src/lib/content.ts`.
 
-## Skills
-
-- Frontend: React.js, Next.js, Vue.js, TypeScript, JavaScript (ES6+), React Native, jQuery, SSR, i18n, Zustand, Redux
-- Styling and design: Tailwind CSS, Shadcn/UI, SCSS/SASS, Bootstrap, CSS Animations, React Aria, Figma, Adobe XD, Photoshop, Illustrator, Lottie, SVG Animation
-- Backend and data: Node.js, PHP, Laravel, REST APIs, Drizzle ORM, Prisma, PostgreSQL, MongoDB, Firebase
-- DevOps and workflow: Docker, Vercel, Git, GitHub, Webpack, Vite, Agile/Scrum, Jira, WordPress, Cursor, Claude Code
+- Full Stack Developer, Service My Car, Dubai, UAE, Jan 2023 – Jul 2026
+- Full Stack Developer, Denovers, Remote International, Dec 2021 – Dec 2022
+- Front End Developer, Phoenix Technologies, Pakistan, May 2021 – Nov 2021
+- Web Developer, Bizz World Communications, Pakistan, Aug 2019 – Jan 2021
 
 ## Design
 
-- Light theme: page background #F5F6F8, white cards, near-black text, one accent color
-- Minimal and editorial. Rounded cards (20–28px), subtle borders, soft shadows. No gradient backgrounds, emojis, or stock illustrations
-- Headings: a bold geometric sans (Manrope or Space Grotesk). Body: a neutral sans (Inter)
+- Light theme: white page background, white cards, near-black text, one accent color (`--color-brand: #003ed1`)
+- Gradients are allowed (brand-to-primary on highlight cards, soft radial glows on the page background)
+- Font: Roboto (variable) for headings and body
+- Rounded cards, subtle borders, soft shadows. No stock illustrations
 - Contrast at least 4.5:1, visible focus states, buttons at least 44px
-- Content width 1200px, 32px side padding, about 96px between sections
+- Content width and side padding come from `src/components/layout/Container.astro`
 - Desktop around 1440px. Stack on tablet and phone with no horizontal scroll
-
-## Placeholders still open
-
-[PROJECT SCREENSHOT], [PROJECTS SHIPPED]
 
 ## Formatting
 

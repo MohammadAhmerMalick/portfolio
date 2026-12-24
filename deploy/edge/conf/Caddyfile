@@ -1,0 +1,14 @@
+# Caddy gets and renews an HTTPS certificate for every domain listed here.
+# Point a domain's DNS to this server before adding its block.
+
+mohammadahmermalick.com {
+	redir https://www.mohammadahmermalick.com{uri} permanent
+}
+
+www.mohammadahmermalick.com {
+	header Strict-Transport-Security "max-age=63072000"
+	reverse_proxy portfolio:8080 {
+		# Hold requests for a moment while a deploy swaps the container.
+		lb_try_duration 10s
+	}
+}

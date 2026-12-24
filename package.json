@@ -20,6 +20,7 @@
     "node": ">=22.23.4"
   },
   "name": "portfolio",
+  "packageManager": "pnpm@11.21.0",
   "scripts": {
     "astro": "astro",
     "biome": "biome check --write --unsafe",

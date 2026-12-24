@@ -1,0 +1,21 @@
+name: portfolio
+
+services:
+  portfolio:
+    build: .
+    image: portfolio:latest
+    restart: unless-stopped
+    # No "ports": only the shared proxy can reach this container.
+    networks:
+      - edge
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+      start_period: 5s
+
+networks:
+  # Created by deploy/edge/compose.yaml, so start that one first.
+  edge:
+    external: true

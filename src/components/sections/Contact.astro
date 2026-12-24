@@ -1,13 +1,23 @@
 ---
 import { Icon } from 'astro-icon/components'
+import QRCode from 'qrcode'
 import SectionIntro from '@/components/blocks/SectionIntro.astro'
 import Container from '@/components/layout/Container.astro'
 import Card from '@/components/ui/Card.astro'
-import { contact, contactChannels, hero } from '@/lib/content'
+import { contact, contactChannels, hero, resumePath } from '@/lib/content'
+import { site } from '@/lib/site'
 
 const secondaryChannels = contactChannels.filter(
   (channel) => channel.label !== 'Email'
 )
+
+// Built at compile time, so it always points at the live resume URL
+const resumeQr = await QRCode.toString(new URL(resumePath, site.url).href, {
+  color: { dark: '#0a0a0a', light: '#ffffff' },
+  errorCorrectionLevel: 'M',
+  margin: 0,
+  type: 'svg',
+})
 ---
 
 <section
@@ -45,7 +55,9 @@ const secondaryChannels = contactChannels.filter(
         grid
         class="gap-8 shadow-xl shadow-brand/20 lg:gap-10 lg:p-10"
       >
-        <div>
+        <div
+          class="xl:grid xl:grid-cols-[1fr_auto] xl:grid-rows-[auto_auto_1fr] xl:gap-x-10"
+        >
           <p class="text-xs font-bold tracking-[0.18em] text-muted uppercase">
             Direct line
           </p>
@@ -57,7 +69,7 @@ const secondaryChannels = contactChannels.filter(
               {contact.email.split('@')[0]}<wbr>@{contact.email.split('@')[1]}
             </span>
           </a>
-          <div class="flex flex-wrap items-end justify-between gap-3">
+          <div class="flex flex-col items-start gap-5">
             <p class="mt-3 max-w-md leading-6 text-muted">
               Fastest way to reach me. Copy the address or open your mail client
               in one click.
@@ -87,6 +99,26 @@ const secondaryChannels = contactChannels.filter(
               </a>
             </div>
           </div>
+
+          <a
+            href={resumePath}
+            download="Resume-Mohammad-Ahmer-Malick.pdf"
+            class="hidden flex-col items-end gap-3 self-start justify-self-end rounded-2xl border border-white/15 bg-black/20 p-4 text-right duration-200 hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white xl:col-start-2 xl:row-span-3 xl:row-start-1 xl:flex"
+          >
+            <span
+              class="block size-24 shrink-0 rounded-sm bg-white p-1.5 [&_svg]:size-full"
+              aria-hidden="true"
+              set:html={resumeQr}
+            />
+            <span>
+              <span class="block font-semibold tracking-widest text-white">
+                Scan for my resume
+              </span>
+              <span class="mt-0.5 block text-sm text-muted">
+                Or click to download the PDF
+              </span>
+            </span>
+          </a>
         </div>
 
         <div

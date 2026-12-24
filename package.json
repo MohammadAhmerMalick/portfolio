@@ -14,7 +14,9 @@
   "devDependencies": {
     "@biomejs/biome": "2.6.5",
     "@iconify-json/coolicons": "^1.2.1",
-    "@iconify-json/devicon": "^1.2.47"
+    "@iconify-json/devicon": "^1.2.47",
+    "@types/qrcode": "^1.5.6",
+    "qrcode": "^1.5.4"
   },
   "engines": {
     "node": ">=22.23.4"

@@ -11,9 +11,9 @@ Browser -> edge Caddy (80/443, HTTPS) -> portfolio container (8080, static files
 
 1. In DNS, point the domain to the server. Leave MX and TXT alone, because email uses them.
 
-   | Name | Change |
-   | --- | --- |
-   | `@` | `A` record -> server IP |
+   | Name  | Change                                               |
+   | ----- | ---------------------------------------------------- |
+   | `@`   | `A` record -> server IP                              |
    | `www` | Delete the old CNAME, add an `A` record -> server IP |
 
 2. Wait until both commands print only the server IP. Caddy can't get certificates before that.

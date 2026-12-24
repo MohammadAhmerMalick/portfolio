@@ -1,6 +1,7 @@
 ---
 import { Icon } from 'astro-icon/components'
 import { cn } from '@/lib/cn'
+import { getIconFile } from '@/lib/icon-files'
 import { resolveTechnologyIcon } from '@/lib/technologies'
 
 interface Props {
@@ -11,6 +12,7 @@ interface Props {
 }
 
 const { class: className = '', icon, label, size = 'md' } = Astro.props
+const iconFile = icon ? getIconFile(icon) : undefined
 
 const sizes = {
   lg: {
@@ -35,7 +37,16 @@ const classes = cn(
 ---
 
 <li class={classes}>
-  {icon ? (
+  {icon && iconFile ? (
+    <img
+      src={iconFile}
+      alt=""
+      width="16"
+      height="16"
+      decoding="async"
+      class={cn(sizes[size].icon, 'shrink-0')}
+    />
+  ) : icon ? (
     <Icon
       name={resolveTechnologyIcon(icon)}
       class={cn(sizes[size].icon, 'shrink-0')}

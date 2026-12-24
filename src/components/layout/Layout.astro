@@ -1,4 +1,5 @@
 ---
+import robotoLatinUrl from '@fontsource-variable/roboto/files/roboto-latin-wght-normal.woff2?url'
 import Header from '@/components/layout/Header.astro'
 import QuickContact from '@/components/layout/QuickContact.astro'
 import ScrollToTop from '@/components/layout/ScrollToTop.astro'
@@ -68,6 +69,7 @@ const jsonLd = {
       '@id': `${canonicalUrl}#webpage`,
       '@type': isHome ? 'ProfilePage' : 'WebPage',
       about: { '@id': personId },
+      ...(isHome && { mainEntity: { '@id': personId } }),
       description,
       inLanguage: 'en',
       isPartOf: { '@id': websiteId },
@@ -93,6 +95,13 @@ const jsonLdScript = JSON.stringify(jsonLd).replace(/</g, '\\u003c')
     <link rel="canonical" href={canonicalUrl}>
     <link rel="sitemap" href="/sitemap-index.xml">
     <title>{titleText}</title>
+    <link
+      rel="preload"
+      href={robotoLatinUrl}
+      as="font"
+      type="font/woff2"
+      crossorigin
+    >
 
     <meta property="og:type" content={type}>
     <meta property="og:site_name" content={site.name}>

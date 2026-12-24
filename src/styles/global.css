@@ -13,11 +13,21 @@
     U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
+/* Arial resized to Roboto's metrics, so text doesn't reflow (layout shift) when Roboto finishes loading. */
+@font-face {
+  font-family: "Roboto Fallback";
+  src: local("Arial");
+  ascent-override: 92.77%;
+  descent-override: 24.41%;
+  line-gap-override: 0%;
+  size-adjust: 100.3%;
+}
+
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  --font-heading: "Roboto Variable", sans-serif;
-  --font-sans: "Roboto Variable", sans-serif;
+  --font-heading: "Roboto Variable", "Roboto Fallback", sans-serif;
+  --font-sans: "Roboto Variable", "Roboto Fallback", sans-serif;
   --color-brand: #2f6fed;
   --color-brand: #17223c;
   --color-brand: #003ed1;

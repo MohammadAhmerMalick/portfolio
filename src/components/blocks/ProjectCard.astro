@@ -7,6 +7,10 @@ import Chip from '@/components/ui/Chip.astro'
 
 interface Props {
   description: string
+  /** Load the image immediately (use for the first card when it is above the fold). */
+  eager?: boolean
+  /** Use h2 when the page has no section heading above the cards. */
+  headingLevel?: 'h2' | 'h3'
   href: string
   image?: ImageMetadata
   index?: number
@@ -14,7 +18,16 @@ interface Props {
   stack: readonly { icon: string; label: string }[]
 }
 
-const { description, href, image, index, name, stack } = Astro.props
+const {
+  description,
+  eager = false,
+  headingLevel: Heading = 'h3',
+  href,
+  image,
+  index,
+  name,
+  stack,
+} = Astro.props
 
 const number =
   typeof index === 'number' ? String(index + 1).padStart(2, '0') : null
@@ -31,7 +44,8 @@ const number =
         sizes="(min-width: 1024px) 500px,(min-width: 768px) calc((100vw - 84px) / 2), calc(100vw - 32px)"
         alt={`${name} website mockup`}
         class="size-full object-cover object-top"
-        loading="lazy"
+        loading={eager ? 'eager' : 'lazy'}
+        fetchpriority={eager ? 'high' : undefined}
         decoding="async"
       />
     ) : (
@@ -45,7 +59,7 @@ const number =
   </div>
 
   <div class="flex flex-1 flex-col px-5 pt-5 pb-5 sm:px-6 sm:pt-6 sm:pb-6">
-    <h3 class="text-xl font-bold tracking-widest text-primary">{name}</h3>
+    <Heading class="text-xl font-bold tracking-widest text-primary">{name}</Heading>
     <p class="mt-2 text-sm leading-6 text-muted-foreground">{description}</p>
 
     <ul class="mt-auto flex w-full flex-wrap gap-2 pt-5">

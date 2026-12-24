@@ -10,7 +10,7 @@ import { projects } from '@/lib/content'
   title="Projects"
   description="Selected production work by Mohammad Ahmer Malick — multi-country platforms built with Next.js, React, TypeScript, and modern web tooling."
 >
-  <main class="pt-10 pb-16 lg:pt-14 lg:pb-24">
+  <main id="main" class="pt-10 pb-16 lg:pt-14 lg:pb-24">
     <Container>
       <div class="flex flex-col gap-10 lg:gap-12">
         <div class="flex flex-col gap-6">
@@ -38,6 +38,8 @@ import { projects } from '@/lib/content'
                 image={project.image}
                 stack={project.stack}
                 index={index}
+                headingLevel="h2"
+                eager={index === 0}
               />
             </li>
           ))}

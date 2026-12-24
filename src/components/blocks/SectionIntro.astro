@@ -9,8 +9,10 @@ interface Props {
 const { as: Heading = 'h2', id, label, title } = Astro.props
 ---
 
-<div class="max-w-3xl text-center md:text-left mx-auto md:mx-0">
-  <p class="flex items-center justify-center gap-2 text-xl font-semibold text-foreground md:justify-start">
+<div class="mx-auto max-w-3xl text-center md:mx-0 md:text-left">
+  <p
+    class="flex items-center justify-center gap-2 text-xl font-semibold text-foreground md:justify-start"
+  >
     <span
       class="size-1.5 shrink-0 rounded-full bg-brand"
       aria-hidden="true"
@@ -19,7 +21,7 @@ const { as: Heading = 'h2', id, label, title } = Astro.props
   </p>
   <Heading
     id={id}
-    class="mt-2 text-3xl font-bold leading-tight tracking-tight md:text-4xl [&_span]:text-brand"
+    class="mt-2 text-3xl leading-tight font-bold tracking-tight md:text-4xl [&_span]:text-brand"
     set:html={title}
   />
   <p class="mt-5 leading-relaxed text-secondary">

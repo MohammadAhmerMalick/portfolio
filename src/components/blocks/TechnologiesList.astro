@@ -50,32 +50,32 @@ const rows = Array.from({ length: rowCount }, (_, row) =>
 </div>
 
 <style>
-  .marquee-row {
-    mask-image: linear-gradient(
-      to right,
-      transparent,
-      black 8%,
-      black 92%,
-      transparent
-    );
-  }
+.marquee-row {
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 8%,
+    black 92%,
+    transparent
+  );
+}
 
-  .marquee-track {
-    animation: marquee var(--marquee-duration, 45s) linear infinite;
-  }
+.marquee-track {
+  animation: marquee var(--marquee-duration, 45s) linear infinite;
+}
 
-  .marquee-track[data-reverse] {
-    animation-direction: reverse;
-  }
+.marquee-track[data-reverse] {
+  animation-direction: reverse;
+}
 
-  .marquee-row:hover .marquee-track,
-  .marquee-row:active .marquee-track {
-    animation-play-state: paused;
-  }
+.marquee-row:hover .marquee-track,
+.marquee-row:active .marquee-track {
+  animation-play-state: paused;
+}
 
-  @keyframes marquee {
-    to {
-      transform: translateX(-50%);
-    }
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
   }
+}
 </style>

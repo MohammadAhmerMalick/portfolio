@@ -15,7 +15,9 @@ const links = [
 ] as const
 
 const quickLinks = quickContactLinks.filter((channel) =>
-  ['Email', 'LinkedIn', 'GitHub', 'GitHub Gist', 'WhatsApp'].includes(channel.label)
+  ['Email', 'LinkedIn', 'GitHub', 'GitHub Gist', 'WhatsApp'].includes(
+    channel.label
+  )
 )
 ---
 
@@ -124,32 +126,30 @@ const quickLinks = quickContactLinks.filter((channel) =>
           <span class="sr-only">Close menu</span>
         </button>
       </div>
-
-  
     </div>
 
-    <nav aria-label="Primary" class="pl-4 pt-5">
+    <nav aria-label="Primary" class="pt-5 pl-4">
       <p
         class="mb-3 px-3 text-xs font-semibold tracking-[0.18em] text-muted-foreground uppercase"
       >
         Navigate
       </p>
       <ul class="flex flex-col gap-1.5">
-        {links.map((link, index) => (
+        {links.map((link, _index) => (
           <li>
             <a
               href={link.href}
               data-nav
-              class="group flex h-14 w-full items-center gap-3 rounded-s-full border border-transparent  active:bg-white px-2 font-medium text-primary transition-[background-color,border-color,color,box-shadow,transform] duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground   data-active:bg-white  data-active:shadow-md data-active:shadow-brand/10"
+              class="group flex h-14 w-full items-center gap-3 rounded-s-full border border-transparent px-2 font-medium text-primary transition-[background-color,border-color,color,box-shadow,transform] duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground active:bg-white data-active:bg-white data-active:shadow-md data-active:shadow-brand/10"
             >
               <span
-                class="grid size-9 shrink-0 place-items-center rounded-xl border border-slate-50 text-muted-foreground transition-colors duration-300 group-data-active:bg-slate-100 group-data-active:border-brand/10 "
+                class="grid size-9 shrink-0 place-items-center rounded-xl border border-slate-50 text-muted-foreground transition-colors duration-300 group-data-active:border-brand/10 group-data-active:bg-slate-100"
                 aria-hidden="true"
               >
                 <Icon name={link.icon} class="size-4.5" />
               </span>
-              <span class="min-w-0 flex-1 text-left truncate">
-                  {link.label}
+              <span class="min-w-0 flex-1 truncate text-left">
+                {link.label}
               </span>
               <Icon
                 name="coolicons:chevron-right"
@@ -162,9 +162,7 @@ const quickLinks = quickContactLinks.filter((channel) =>
     </nav>
 
     <div class="mt-auto px-4 pt-6 pb-6">
-      <div
-        class="rounded-2xl border border-muted bg-white p-4 shadow-sm"
-      >
+      <div class="rounded-2xl border border-muted bg-white p-4 shadow-sm">
         <p
           class="text-xs font-semibold tracking-[0.18em] text-muted-foreground uppercase"
         >
@@ -255,5 +253,4 @@ const setActive = () => {
 
 setActive()
 document.addEventListener('scroll', setActive, { passive: true })
-
 </script>

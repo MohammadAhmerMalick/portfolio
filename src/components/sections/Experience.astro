@@ -59,7 +59,9 @@ if (section) {
 
   for (const trigger of triggers) {
     const index = Number(trigger.dataset.index)
-    const button = trigger.querySelector<HTMLElement>('[data-experience-button]')
+    const button = trigger.querySelector<HTMLElement>(
+      '[data-experience-button]'
+    )
 
     trigger.addEventListener('pointerenter', () => {
       setActive(index)

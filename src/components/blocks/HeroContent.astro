@@ -4,16 +4,15 @@ import Button from '@/components/ui/Button.astro'
 import { hero, me, resumePath } from '@/lib/content'
 ---
 
-<div class="text-center md:text-left grid max-w-3xl items-center gap-5">
+<div class="grid max-w-3xl items-center gap-5 text-center md:text-left">
   <p class="text-3xl font-medium text-foreground">
     {hero.greeting}
-    <span class="text-brand font-semibold"> {me.middleName} </span>
+    <span class="font-semibold text-brand"> {me.middleName} </span>
     {me.lastName}
   </p>
-  <h1
-    class="text-4xl font-bold md:text-5xl leading-tight [&_span]:text-brand"
-  >
-    I build web apps that <span>load fast</span> and are <span>ready to rank</span>.
+  <h1 class="text-4xl leading-tight font-bold md:text-5xl [&_span]:text-brand">
+    I build web apps that <span>load fast</span> and are
+    <span>ready to rank</span>.
   </h1>
   <p class="max-w-xl leading-relaxed">
     {hero.summary}
@@ -23,7 +22,7 @@ import { hero, me, resumePath } from '@/lib/content'
       href="#work"
       label="See the results"
       variant="primary"
-      class="min-h-14 whitespace-nowrap px-6 text-lg xl:px-8"
+      class="min-h-14 px-6 text-lg whitespace-nowrap xl:px-8"
     >
       <Icon name="coolicons:arrow-right" class="size-5" />
     </Button>
@@ -32,8 +31,8 @@ import { hero, me, resumePath } from '@/lib/content'
       label="Download resume"
       variant="secondary"
       download="Resume-Mohammad-Ahmer-Malick.pdf"
-      class="min-h-14 whitespace-nowrap px-6 text-lg xl:px-8"
-      >
+      class="min-h-14 px-6 text-lg whitespace-nowrap xl:px-8"
+    >
       <Icon name="coolicons:download" class="size-5" />
     </Button>
   </div>

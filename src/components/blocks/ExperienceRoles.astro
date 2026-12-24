@@ -10,14 +10,14 @@ import { experience } from '@/lib/content'
         <Card hoverToBrand={true} active={index === 0}>
           <div class="flex flex-wrap items-start justify-between gap-3">
             <div class="flex min-w-0 items-center gap-3">
-              <span class="grid size-11 shrink-0 place-items-center rounded-xl bg-muted font-bold font-heading text-lg tracking-tight transition-colors duration-300 group-hover:bg-white/15 group-hover:text-white group-data-active:bg-white/15 group-data-active:text-white">
+              <span class="grid size-11 shrink-0 place-items-center rounded-xl bg-muted font-heading text-lg font-bold tracking-tight transition-colors duration-300 group-hover:bg-white/15 group-hover:text-white group-data-active:bg-white/15 group-data-active:text-white">
                 {role.mark}
               </span>
               <div>
-                <p class="font-semibold text-sm transition-colors duration-300 group-hover:text-white group-data-active:text-white">
+                <p class="text-sm font-semibold transition-colors duration-300 group-hover:text-white group-data-active:text-white">
                   {role.company}
                 </p>
-                <h3 class="mt-0.5 font-bold font-heading text-lg tracking-tight transition-colors duration-300 group-hover:text-white group-data-active:text-white">
+                <h3 class="mt-0.5 font-heading text-lg font-bold tracking-tight transition-colors duration-300 group-hover:text-white group-data-active:text-white">
                   <button
                     type="button"
                     id={`experience-role-${index}`}
@@ -31,7 +31,7 @@ import { experience } from '@/lib/content'
                 </h3>
               </div>
             </div>
-            <p class="text-right font-medium text-xs leading-relaxed transition-colors duration-300 group-hover:text-white group-data-active:text-white sm:text-sm">
+            <p class="text-right text-xs leading-relaxed font-medium transition-colors duration-300 group-hover:text-white group-data-active:text-white sm:text-sm">
               <span class="block">{role.dates}</span>
               <span class="mt-0.5 block">{role.location}</span>
             </p>

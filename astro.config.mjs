@@ -5,10 +5,7 @@ import tailwindcss from '@tailwindcss/vite'
 import { defineConfig } from 'astro/config'
 import icon from 'astro-icon'
 import { site } from './src/lib/site.ts'
-import {
-  cooliconTechSlugs,
-  deviconIconSlugs,
-} from './src/lib/technologies.ts'
+import { cooliconTechSlugs, deviconIconSlugs } from './src/lib/technologies.ts'
 
 // https://astro.build/config
 export default defineConfig({

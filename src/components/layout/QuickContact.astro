@@ -6,7 +6,7 @@ import { quickContactLinks } from '@/lib/content'
 <nav
   id="quick-contact"
   aria-label="Quick contact"
-  class="fixed top-1/2 right-0 z-40 hidden -translate-y-1/2 rounded-l-xl border-r-0 bg-white/60 py-1 shadow-xl border border-white lg:block"
+  class="fixed top-1/2 right-0 z-40 hidden -translate-y-1/2 rounded-l-xl border border-r-0 border-white bg-white/60 py-1 shadow-xl lg:block"
 >
   <ul class="flex flex-col gap-1">
     {quickContactLinks.map((link) => (
@@ -24,7 +24,7 @@ import { quickContactLinks } from '@/lib/content'
             class="size-5 transition-transform duration-200 group-hover/link:scale-120"
           />
           <span
-            class="pointer-events-none absolute right-full mr-2 rounded-md shadow-md bg-white px-2.5 py-1.5 text-sm shadow-brand/10 whitespace-nowrap text-primary opacity-0 transition-opacity duration-200 group-hover/link:opacity-100 group-focus-visible/link:opacity-100 border border-primary/5"
+            class="pointer-events-none absolute right-full mr-2 rounded-md border border-primary/5 bg-white px-2.5 py-1.5 text-sm whitespace-nowrap text-primary opacity-0 shadow-md shadow-brand/10 transition-opacity duration-200 group-hover/link:opacity-100 group-focus-visible/link:opacity-100"
             aria-hidden="true"
           >
             {link.label}
@@ -36,27 +36,27 @@ import { quickContactLinks } from '@/lib/content'
 </nav>
 
 <style>
-  #quick-contact::before {
-    content: '';
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-    background:
-      radial-gradient(
-        80% 50% at 50% -10%,
-        rgba(59, 130, 246, 0.2),
-        transparent 60%
-      ),
-      radial-gradient(
-        100% 40% at 100% 40%,
-        rgba(59, 130, 246, 0.06),
-        transparent 60%
-      ),
-      radial-gradient(
-        100% 40% at 0% 80%,
-        rgba(29, 78, 216, 0.08),
-        transparent 60%
-      );
-  }
+#quick-contact::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      80% 50% at 50% -10%,
+      rgba(59, 130, 246, 0.2),
+      transparent 60%
+    ),
+    radial-gradient(
+      100% 40% at 100% 40%,
+      rgba(59, 130, 246, 0.06),
+      transparent 60%
+    ),
+    radial-gradient(
+      100% 40% at 0% 80%,
+      rgba(29, 78, 216, 0.08),
+      transparent 60%
+    );
+}
 </style>

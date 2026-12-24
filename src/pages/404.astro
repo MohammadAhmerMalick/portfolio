@@ -19,7 +19,9 @@ const orbits = [
   <main id="main" class="isolate bg-background">
     <section class="relative overflow-hidden py-10 lg:py-14">
       <Container>
-        <div class="relative flex flex-col-reverse w-full md:grid items-center gap-6 md:grid-cols-2">
+        <div
+          class="relative flex w-full flex-col-reverse items-center gap-6 md:grid md:grid-cols-2"
+        >
           <div>
             <SectionIntro
               as="h1"
@@ -32,7 +34,9 @@ const orbits = [
               contact line.
             </SectionIntro>
 
-            <div class="mt-8 flex flex-col gap-3 sm:flex-row justify-center md:justify-start">
+            <div
+              class="mt-8 flex flex-col justify-center gap-3 sm:flex-row md:justify-start"
+            >
               <a
                 href="/"
                 class="group inline-flex min-h-12 items-center justify-center gap-2 rounded-md bg-primary px-6 font-semibold text-white shadow-xl shadow-slate-300 transition duration-300 hover:-translate-y-0.5 hover:bg-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
@@ -63,7 +67,9 @@ const orbits = [
               ></div>
             ))}
 
-            <div class="relative grid w-[90%] grid-cols-3 gap-[clamp(0.4rem,1.4vw,1rem)] max-sm:w-full">
+            <div
+              class="relative grid w-[90%] grid-cols-3 gap-[clamp(0.4rem,1.4vw,1rem)] max-sm:w-full"
+            >
               {['4', '0', '4'].map((digit) => (
                 <span class="grid min-h-[clamp(7rem,15vw,8rem)] place-items-center rounded-2xl border border-primary/12 bg-primary/3 font-heading text-[clamp(5rem,12vw,6rem)] leading-0 font-bold text-primary">
                   {digit}

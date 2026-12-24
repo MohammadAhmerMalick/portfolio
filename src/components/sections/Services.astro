@@ -25,10 +25,10 @@ import { services } from '@/lib/content'
         scratch, here is where I can help.
       </SectionIntro>
 
-      <div class="hidden md:flex items-center gap-3">
+      <div class="hidden items-center gap-3 md:flex">
         <button
           type="button"
-          class="flex size-11 items-center justify-center rounded-full border border-muted text-foreground transition-shadow focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground hover:shadow-lg duration-300 shadow-muted cursor-pointer"
+          class="flex size-11 cursor-pointer items-center justify-center rounded-full border border-muted text-foreground shadow-muted transition-shadow duration-300 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
           aria-label="Previous service"
           data-services-prev
         >
@@ -36,7 +36,7 @@ import { services } from '@/lib/content'
         </button>
         <button
           type="button"
-          class="flex size-11 items-center justify-center rounded-full border border-muted text-foreground transition-shadow focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground hover:shadow-lg duration-300 shadow-muted cursor-pointer"
+          class="flex size-11 cursor-pointer items-center justify-center rounded-full border border-muted text-foreground shadow-muted transition-shadow duration-300 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
           aria-label="Next service"
           data-services-next
         >
@@ -45,10 +45,10 @@ import { services } from '@/lib/content'
       </div>
     </div>
 
-    <div class="mt-6 md:mt-10 min-w-0" data-services-embla>
+    <div class="mt-6 min-w-0 md:mt-10" data-services-embla>
       <div class="overflow-hidden pb-7" data-services-viewport>
         <ul
-          class="flex gap-4 touch-pan-y touch-pinch-zoom py-1"
+          class="flex touch-pan-y touch-pinch-zoom gap-4 py-1"
           data-services-container
         >
           {services.map((service, index) => (
@@ -57,10 +57,10 @@ import { services } from '@/lib/content'
               data-services-slide
             >
               <Card activeToBrand class="h-full justify-start gap-0">
-                <p class="font-semibold text-muted-foreground text-xs tracking-[0.18em] transition-colors duration-200 group-data-active:text-muted">
+                <p class="text-xs font-semibold tracking-[0.18em] text-muted-foreground transition-colors duration-200 group-data-active:text-muted">
                   {String(index + 1).padStart(2, '0')}
                 </p>
-                <h3 class="mt-5 font-bold font-heading text-2xl text-primary tracking-tight transition-colors duration-200 group-data-active:text-white">
+                <h3 class="mt-5 font-heading text-2xl font-bold tracking-tight text-primary transition-colors duration-200 group-data-active:text-white">
                   {service.title}
                 </h3>
                 <p class="mt-4 text-secondary transition-colors duration-200 group-data-active:text-white/90">
@@ -80,7 +80,7 @@ import { services } from '@/lib/content'
         {services.map((service, index) => (
           <button
             type="button"
-            class="size-3 rounded-full bg-muted transition-[transform,background-color] duration-200 focus-visible:outline-2 focus-visible:outline-foreground focus-visible:outline-offset-2 data-active:scale-125 data-active:bg-brand"
+            class="size-3 rounded-full bg-muted transition-[transform,background-color] duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground data-active:scale-125 data-active:bg-brand"
             aria-label={`Go to ${service.title}`}
             aria-current={index === 0 ? 'true' : undefined}
             data-services-dot

@@ -16,6 +16,7 @@
 	redir /contact/ /#contact permanent
 	redir /resume /resume-mohammad-ahmer-malick.pdf permanent
 	redir /resume/ /resume-mohammad-ahmer-malick.pdf permanent
+	redir "/resume/Mohammad Ahmer Malick Resume.pdf" /resume-mohammad-ahmer-malick.pdf permanent
 	redir /sitemap.xml /sitemap-index.xml permanent
 
 	header {

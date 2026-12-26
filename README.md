@@ -8,14 +8,14 @@ My personal site as a full-stack software engineer, showing my services, project
 
 ## Tech stack
 
-| Choice | Why |
-| --- | --- |
-| [Astro 7](https://astro.build) | Builds plain HTML pages and sends JavaScript only where a component needs it |
-| TypeScript | Type-checked content and component props in the editor, using Astro's strict config |
-| [Tailwind CSS 4](https://tailwindcss.com) | Styles sit next to the markup, with shared design tokens in one file |
-| [Embla Carousel](https://www.embla-carousel.com) | Small carousel library that works without a UI framework |
-| [Biome](https://biomejs.dev) | One tool for linting and formatting |
-| [Docker](https://www.docker.com) and [Caddy](https://caddyserver.com) | Repeatable builds, a simple file server, and automatic HTTPS |
+| Choice                                                                | Why                                                                                 |
+| --------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| [Astro 7](https://astro.build)                                        | Builds plain HTML pages and sends JavaScript only where a component needs it        |
+| TypeScript                                                            | Type-checked content and component props in the editor, using Astro's strict config |
+| [Tailwind CSS 4](https://tailwindcss.com)                             | Styles sit next to the markup, with shared design tokens in one file                |
+| [Embla Carousel](https://www.embla-carousel.com)                      | Small carousel library that works without a UI framework                            |
+| [Biome](https://biomejs.dev)                                          | One tool for linting and formatting                                                 |
+| [Docker](https://www.docker.com) and [Caddy](https://caddyserver.com) | Repeatable builds, a simple file server, and automatic HTTPS                        |
 
 ## Highlights
 
@@ -52,11 +52,11 @@ pnpm dev
 
 Then open http://localhost:4321.
 
-| Command | What it does |
-| --- | --- |
-| `pnpm dev` | Starts the dev server, also reachable from your local network |
-| `pnpm build` | Builds the production site into `dist/` |
-| `pnpm preview` | Serves the production build locally |
+| Command        | What it does                                                  |
+| -------------- | ------------------------------------------------------------- |
+| `pnpm dev`     | Starts the dev server, also reachable from your local network |
+| `pnpm build`   | Builds the production site into `dist/`                       |
+| `pnpm preview` | Serves the production build locally                           |
 
 ## Deployment
 

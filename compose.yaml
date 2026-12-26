@@ -2,7 +2,11 @@ name: portfolio
 
 services:
   portfolio:
-    build: .
+    build:
+      context: .
+      args:
+        # Set by deploy/redeploy.sh.
+        COMMIT_SHA: ${COMMIT_SHA:-unknown}
     image: portfolio:latest
     restart: unless-stopped
     # No "ports": only the shared proxy can reach this container.

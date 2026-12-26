@@ -16,4 +16,7 @@ RUN pnpm build
 FROM caddy:2-alpine
 COPY deploy/site.Caddyfile /etc/caddy/Caddyfile
 COPY --from=builder /app/dist /srv
+# Published at /version.txt, to tell which commit is live.
+ARG COMMIT_SHA=unknown
+RUN echo "$COMMIT_SHA" > /srv/version.txt
 EXPOSE 8080

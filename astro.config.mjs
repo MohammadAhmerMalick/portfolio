@@ -28,6 +28,8 @@ export default defineConfig({
           'chat',
           'copy',
           'check',
+          'sun',
+          'moon',
           ...cooliconTechSlugs,
         ],
         devicon: [...deviconIconSlugs],

@@ -6,7 +6,7 @@ import { quickContactLinks } from '@/lib/content'
 <nav
   id="quick-contact"
   aria-label="Quick contact"
-  class="fixed top-1/2 right-0 z-40 hidden -translate-y-1/2 rounded-l-xl border border-r-0 border-white bg-white/60 py-1 shadow-xl lg:block"
+  class="fixed top-1/2 right-0 z-40 hidden -translate-y-1/2 rounded-l-xl border border-r-0 border-glass-border bg-card/60 py-1 shadow-xl lg:block"
 >
   <ul class="flex flex-col gap-1">
     {quickContactLinks.map((link) => (
@@ -14,7 +14,7 @@ import { quickContactLinks } from '@/lib/content'
         <a
           href={link.href}
           aria-label={link.label}
-          class="group/link relative flex size-11 items-center justify-center rounded-full text-primary focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-white"
+          class="group/link relative flex size-11 items-center justify-center rounded-full text-primary focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-foreground"
           {...(link.external
             ? { rel: 'noopener noreferrer', target: '_blank' }
             : {})}
@@ -24,7 +24,7 @@ import { quickContactLinks } from '@/lib/content'
             class="size-5 transition-transform duration-200 group-hover/link:scale-120"
           />
           <span
-            class="pointer-events-none absolute right-full mr-2 rounded-md border border-primary/5 bg-white px-2.5 py-1.5 text-sm whitespace-nowrap text-primary opacity-0 shadow-md shadow-brand/10 transition-opacity duration-200 group-hover/link:opacity-100 group-focus-visible/link:opacity-100"
+            class="pointer-events-none absolute right-full mr-2 rounded-md border border-primary/5 bg-popover px-2.5 py-1.5 text-sm whitespace-nowrap text-primary opacity-0 shadow-md shadow-brand/10 transition-opacity duration-200 group-hover/link:opacity-100 group-focus-visible/link:opacity-100"
             aria-hidden="true"
           >
             {link.label}

@@ -2,6 +2,7 @@
 import { Icon } from 'astro-icon/components'
 import Container from '@/components/layout/Container.astro'
 import SkipToContent from '@/components/layout/SkipToContent.astro'
+import ThemeToggle from '@/components/layout/ThemeToggle.astro'
 import Button from '@/components/ui/Button.astro'
 import { contact, quickContactLinks, resumePath } from '@/lib/content'
 import { site } from '@/lib/site'
@@ -24,30 +25,30 @@ const quickLinks = quickContactLinks.filter((channel) =>
 <SkipToContent />
 
 <header
-  class="sticky top-0 z-50 border-b border-white/70 bg-white/70 shadow-md shadow-brand/5 backdrop-blur-md"
+  class="sticky top-0 z-50 border-b border-glass-border/70 bg-background/70 shadow-md shadow-brand/5 backdrop-blur-md"
 >
   <Container>
-    <div class="flex h-17 items-center justify-between gap-4 lg:h-19">
+    <div class="flex h-17 items-center justify-between gap-2 lg:h-19">
       <a
         href="/#top"
         class="inline-flex min-w-0 items-center rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground"
       >
         <span>
           <span
-            class="block truncate font-heading text-lg leading-none font-semibold text-primary min-[360px]:text-xl"
+            class="block truncate font-heading text-base leading-none font-semibold text-primary min-[360px]:text-lg min-[375px]:text-xl"
           >
             {site.name}
           </span>
           <span
-            class="mt-1 block text-xs leading-none font-medium tracking-[.08em] text-brand min-[360px]:text-sm min-[360px]:tracking-[.15em]"
+            class="mt-1 block text-xs leading-none font-medium tracking-[.08em] text-brand min-[375px]:text-sm min-[375px]:tracking-[.15em]"
           >
             {site.jobTitle}
           </span>
         </span>
       </a>
 
-      <div class="hidden items-center gap-2 lg:flex">
-        <nav aria-label="Primary">
+      <div class="flex items-center lg:gap-2">
+        <nav aria-label="Primary" class="hidden lg:block">
           <ul class="flex items-center">
             {links.map((link) => (
               <li>
@@ -64,26 +65,29 @@ const quickLinks = quickContactLinks.filter((channel) =>
           </ul>
         </nav>
 
+        <ThemeToggle />
+
         <Button
           href={resumePath}
           label="Download resume"
           variant="primary"
+          class="hidden lg:inline-flex"
           download="Resume-Mohammad-Ahmer-Malick.pdf"
         >
           <Icon name="coolicons:download" class="size-5" />
         </Button>
-      </div>
 
-      <button
-        type="button"
-        class="flex size-11 shrink-0 items-center justify-center rounded-md border border-muted bg-white/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground lg:hidden"
-        aria-controls="mobile-nav"
-        aria-expanded="false"
-        data-nav-toggle
-      >
-        <Icon name="coolicons:menu" class="size-7" />
-        <span class="sr-only">Open menu</span>
-      </button>
+        <button
+          type="button"
+          class="flex size-11 shrink-0 items-center justify-center rounded-md border border-muted bg-card/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground lg:hidden"
+          aria-controls="mobile-nav"
+          aria-expanded="false"
+          data-nav-toggle
+        >
+          <Icon name="coolicons:menu" class="size-7" />
+          <span class="sr-only">Open menu</span>
+        </button>
+      </div>
     </div>
   </Container>
 </header>
@@ -95,14 +99,14 @@ const quickLinks = quickContactLinks.filter((channel) =>
 >
   <button
     type="button"
-    class="absolute inset-0 bg-secondary/25 opacity-0 transition-opacity duration-300 group-data-open/drawer:opacity-100"
+    class="absolute inset-0 bg-slate-800/25 opacity-0 transition-opacity duration-300 group-data-open/drawer:opacity-100 dark:bg-black/60"
     data-nav-close
     aria-label="Close menu"
   />
   <div
-    class="absolute inset-y-0 right-0 flex w-[min(22rem,calc(100vw-1.25rem))] translate-x-full flex-col overflow-y-auto rounded-l-3xl border-l border-muted/80 bg-slate-50 shadow-[-24px_0_48px_rgb(18_20_28/0.1)] transition-transform duration-350 ease-out group-data-open/drawer:translate-x-0"
+    class="absolute inset-y-0 right-0 flex w-[min(22rem,calc(100vw-1.25rem))] translate-x-full flex-col overflow-y-auto rounded-l-3xl border-l border-muted/80 bg-sidebar transition-[translate,box-shadow] duration-350 ease-out group-data-open/drawer:translate-x-0 group-data-open/drawer:shadow-[-24px_0_48px_rgb(18_20_28/0.1)] dark:shadow-none"
   >
-    <div class="border-b border-muted/70 bg-white px-6 pt-6 pb-5">
+    <div class="border-b border-muted/70 bg-card px-6 pt-6 pb-5">
       <div class="flex items-start justify-between gap-4">
         <div class="min-w-0">
           <p
@@ -119,7 +123,7 @@ const quickLinks = quickContactLinks.filter((channel) =>
         </div>
         <button
           type="button"
-          class="flex size-11 shrink-0 items-center justify-center rounded-full border border-muted bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
+          class="flex size-11 shrink-0 items-center justify-center rounded-full border border-muted bg-card focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
           data-nav-close
         >
           <Icon name="coolicons:close" class="size-7" />
@@ -140,10 +144,10 @@ const quickLinks = quickContactLinks.filter((channel) =>
             <a
               href={link.href}
               data-nav
-              class="group flex h-14 w-full items-center gap-3 rounded-s-full border border-transparent px-2 font-medium text-primary transition-[background-color,border-color,color,box-shadow,transform] duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground active:bg-white data-active:bg-white data-active:shadow-md data-active:shadow-brand/10"
+              class="group flex h-14 w-full items-center gap-3 rounded-s-full border border-transparent px-2 font-medium text-primary transition-[background-color,border-color,color,box-shadow,transform] duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground active:bg-card data-active:bg-card data-active:shadow-md data-active:shadow-brand/10"
             >
               <span
-                class="grid size-9 shrink-0 place-items-center rounded-xl border border-slate-50 text-muted-foreground transition-colors duration-300 group-data-active:border-brand/10 group-data-active:bg-slate-100"
+                class="grid size-9 shrink-0 place-items-center rounded-xl border border-sidebar text-muted-foreground transition-colors duration-300 group-data-active:border-brand/10 group-data-active:bg-sidebar-accent"
                 aria-hidden="true"
               >
                 <Icon name={link.icon} class="size-4.5" />
@@ -162,7 +166,7 @@ const quickLinks = quickContactLinks.filter((channel) =>
     </nav>
 
     <div class="mt-auto px-4 pt-6 pb-6">
-      <div class="rounded-2xl border border-muted bg-white p-4 shadow-sm">
+      <div class="rounded-2xl border border-muted bg-card p-4 shadow-sm">
         <p
           class="text-xs font-semibold tracking-[0.18em] text-muted-foreground uppercase"
         >
@@ -178,7 +182,7 @@ const quickLinks = quickContactLinks.filter((channel) =>
           {quickLinks.map((channel) => (
             <a
               href={channel.href}
-              class="inline-flex size-11 items-center justify-center rounded-full border border-muted bg-slate-50 text-primary transition-colors duration-200 hover:border-brand/20 hover:bg-brand/5 hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
+              class="inline-flex size-11 items-center justify-center rounded-full border border-muted bg-sidebar text-primary transition-colors duration-200 hover:border-brand/20 hover:bg-brand/5 hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
               aria-label={channel.label}
               {...(channel.external
                 ? { rel: 'noopener noreferrer', target: '_blank' }

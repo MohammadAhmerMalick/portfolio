@@ -20,6 +20,7 @@ export const site = {
   ],
   telephone: '+923494941593',
   themeColor: '#F5F6F8',
+  themeColorDark: '#0a0e17',
   title: 'Mohammad Ahmer Malick | Full-stack Software Engineer',
   url: 'https://www.mohammadahmermalick.com',
 } as const

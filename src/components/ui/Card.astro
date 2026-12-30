@@ -27,17 +27,17 @@ const canActiveToBrand = !isBrand && (hoverToBrand || activeToBrand)
 
 const themeClasses = cn(
   isBrand &&
-    'bg-linear-to-tl from-brand to-primary text-white border border-brand/800',
+    'bg-linear-to-tl from-brand-fill to-brand-deep text-white border border-brand-border',
   !isBrand &&
-    'bg-white text-foreground border border-slate-200 hover:border-brand/800',
+    'bg-card text-foreground border border-muted hover:border-brand-border',
   canActiveToBrand &&
-    'transition-[colors,transform] duration-200 data-[active]:border-brand/800 data-[active]:text-white data-[active]:shadow-brand/20 data-[active]:shadow-3xl data-[active]:-translate-y-1 data-[active]:scale-101',
+    'transition-[colors,transform] duration-200 data-[active]:border-brand-border data-[active]:text-white data-[active]:shadow-brand-fill/20 data-[active]:shadow-3xl data-[active]:-translate-y-1 data-[active]:scale-101',
   canHoverToBrand &&
-    'hover:text-white hover:shadow-brand/20 hover:shadow-3xl hover:-translate-y-1 hover:scale-101'
+    'hover:text-white hover:shadow-brand-fill/20 hover:shadow-3xl hover:-translate-y-1 hover:scale-101'
 )
 
 const classes = cn(
-  'group relative flex flex-col justify-between overflow-hidden rounded-4xl shadow-slate-100 shadow-xl p-6 sm:p-8',
+  'group relative flex flex-col justify-between overflow-hidden rounded-4xl shadow-card-shadow shadow-xl p-6 sm:p-8',
   themeClasses,
   className
 )
@@ -53,7 +53,7 @@ const ringClasses = cn(
 )
 
 const brandOverlayClasses = cn(
-  'pointer-events-none absolute inset-0 z-0 bg-linear-to-tl from-brand to-primary',
+  'pointer-events-none absolute inset-0 z-0 bg-linear-to-tl from-brand-fill to-brand-deep',
   'opacity-0 transition-opacity duration-200 group-data-[active]:opacity-100',
   canHoverToBrand && 'group-hover:opacity-100'
 )

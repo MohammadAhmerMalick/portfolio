@@ -4,6 +4,8 @@ on:
   pull_request:
   push:
     branches: [main]
+  # Adds a "Run workflow" button in the Actions tab.
+  workflow_dispatch:
 
 # The workflow's token can only read the code.
 permissions:
@@ -46,3 +48,48 @@ jobs:
           persist-credentials: false
       # The same Dockerfile the server builds. The image is thrown away.
       - run: docker build .
+
+  deploy:
+    name: Deploy
+    needs: [biome, build]
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    # This job never uses the workflow's GitHub token.
+    permissions: {}
+    # Holds the SSH key. Only main can use it.
+    environment:
+      name: production
+      url: https://www.mohammadahmermalick.com
+    steps:
+      - name: Deploy this commit on the server
+        env:
+          SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          KNOWN_HOSTS: ${{ vars.DEPLOY_KNOWN_HOSTS }}
+        run: |
+          umask 077
+          printf '%s\n' "$SSH_KEY" > "$RUNNER_TEMP/key"
+          printf '%s\n' "$KNOWN_HOSTS" > "$RUNNER_TEMP/known_hosts"
+          # The server runs deploy/ci-deploy.sh, whatever is sent here.
+          ssh -i "$RUNNER_TEMP/key" \
+            -o IdentitiesOnly=yes \
+            -o BatchMode=yes \
+            -o StrictHostKeyChecking=yes \
+            -o UserKnownHostsFile="$RUNNER_TEMP/known_hosts" \
+            -o ConnectTimeout=20 \
+            -o ServerAliveInterval=30 \
+            malick@www.mohammadahmermalick.com "$GITHUB_SHA"
+
+      - name: Check that the live site serves this commit
+        run: |
+          site=https://www.mohammadahmermalick.com
+          for attempt in {1..12}; do
+            live="$(curl -fsS --max-time 10 "$site/version.txt" || true)"
+            if [[ $live == "$GITHUB_SHA" ]] && curl -fsS --max-time 10 -o /dev/null "$site/"; then
+              echo "Live: $live"
+              exit 0
+            fi
+            echo "Attempt $attempt: expected $GITHUB_SHA, got ${live:-no answer}"
+            sleep 5
+          done
+          exit 1

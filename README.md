@@ -60,14 +60,29 @@ Then open http://localhost:4321.
 
 ## Deployment
 
-Updates are deployed by running one script on the server. It pulls the latest code, builds a new Docker image, and replaces the container. The old version keeps serving during the build, and a failed build leaves the live site untouched.
+Every merge to `main` is checked and deployed by [GitHub Actions](.github/workflows/deploy.yml).
 
-Setup steps and troubleshooting are in [deploy/README.md](deploy/README.md).
+```mermaid
+flowchart LR
+    A["Merge to main"] --> B["Biome"]
+    B --> C["Production build"]
+    C --> D["Deploy over SSH"]
+    D --> E["Check the live commit"]
+```
+
+- **Checks first:** pull requests run Biome and the production build. If either one fails on `main`, nothing is deployed.
+- **Safe updates:** the server builds the new Docker image while the old version keeps serving. If the new container doesn't start, the previous one is put back.
+- **Limited access:** the deploy key can only run the deploy script, and the server's host key is pinned.
+- **Verified:** a deploy passes only when the live site reports the new commit at [`/version.txt`](https://www.mohammadahmermalick.com/version.txt).
+- **Rollback:** the last five versions stay on the server, so going back takes seconds.
+
+Setup, rollback, and troubleshooting steps are in [deploy/README.md](deploy/README.md).
 
 ## Project structure
 
 ```text
-├── deploy/            Proxy and site Caddy configs, redeploy script, guide
+├── .github/           Checks and automatic deployment
+├── deploy/            Proxy and site Caddy configs, deploy and rollback scripts, guide
 ├── docs/              README screenshot
 ├── public/            Favicons, social image, and resume
 ├── src/

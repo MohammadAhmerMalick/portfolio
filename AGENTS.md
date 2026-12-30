@@ -69,7 +69,7 @@ Roles, newest first. Detailed bullets are in `src/lib/content.ts`.
 
 ## Design
 
-- Two themes, light and dark. The site follows the device setting until the visitor uses the button in the header, then remembers that choice
+- Two themes, light and dark. Light is the default, whatever the device setting is. The button in the header switches the theme, and the site remembers that choice
 - Light theme: white page background, white cards, near-black text, one accent color (`#003ed1`)
 - Dark theme: blue-black page background (`#0a0e17`, also `themeColorDark` in `src/lib/site.ts`), slightly lighter cards (`#121824`), near-white text, a lighter blue accent for text (`#75a3f9`)
 - Highlight cards stay `#003ed1` with white text in both themes (`--color-brand-fill`). The resume QR code stays dark on white, so phones can scan it

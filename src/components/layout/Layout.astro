@@ -98,13 +98,11 @@ const jsonLdScript = JSON.stringify(jsonLd).replace(/</g, '\\u003c')
       is:inline
       define:vars={{ dark: site.themeColorDark, light: site.themeColor }}
     >
-    const device = matchMedia('(prefers-color-scheme: dark)')
     const scheme = document.querySelector('meta[name="color-scheme"]')
     const bar = document.querySelector('meta[name="theme-color"]')
     const channel = new BroadcastChannel('theme')
-    let choice = ''
-    const isDark = () =>
-      choice === 'dark' || (choice !== 'light' && device.matches)
+    let choice = 'light'
+    const isDark = () => choice === 'dark'
     const apply = () => {
       document.documentElement.classList.toggle('dark', isDark())
       scheme.content = isDark() ? 'dark' : 'light'
@@ -116,16 +114,11 @@ const jsonLdScript = JSON.stringify(jsonLd).replace(/</g, '\\u003c')
       } catch {}
       apply()
     }
-    const change = () => {
-      apply()
-      channel.postMessage(choice)
-    }
 
     sync()
-    device.addEventListener('change', change)
     addEventListener('pageshow', sync)
     channel.addEventListener('message', (event) => {
-      choice = event.data || choice
+      choice = event.data
       apply()
     })
     document.addEventListener('click', (event) => {
@@ -134,7 +127,8 @@ const jsonLdScript = JSON.stringify(jsonLd).replace(/</g, '\\u003c')
       try {
         localStorage.setItem('theme', choice)
       } catch {}
-      change()
+      apply()
+      channel.postMessage(choice)
     })
     </script>
     <noscript>

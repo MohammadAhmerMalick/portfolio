@@ -82,13 +82,68 @@ const jsonLd = {
 const jsonLdScript = JSON.stringify(jsonLd).replace(/</g, '\\u003c')
 ---
 
-<html lang="en" class="scroll-pt-8 bg-white motion-safe:scroll-smooth">
+<html lang="en" class="scroll-pt-8 bg-background motion-safe:scroll-smooth">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="generator" content={Astro.generator}>
     <meta name="color-scheme" content="light">
     <meta name="theme-color" content={site.themeColor}>
+    {/*
+      Runs before the first paint, so the page never shows the wrong theme.
+      The channel updates other open tabs. It also makes browsers reload pages
+      kept for the Back button, which would show the old theme first.
+    */}
+    <script
+      is:inline
+      define:vars={{ dark: site.themeColorDark, light: site.themeColor }}
+    >
+    const device = matchMedia('(prefers-color-scheme: dark)')
+    const scheme = document.querySelector('meta[name="color-scheme"]')
+    const bar = document.querySelector('meta[name="theme-color"]')
+    const channel = new BroadcastChannel('theme')
+    let choice = ''
+    const isDark = () =>
+      choice === 'dark' || (choice !== 'light' && device.matches)
+    const apply = () => {
+      document.documentElement.classList.toggle('dark', isDark())
+      scheme.content = isDark() ? 'dark' : 'light'
+      bar.content = isDark() ? dark : light
+    }
+    const sync = () => {
+      try {
+        choice = localStorage.getItem('theme') ?? choice
+      } catch {}
+      apply()
+    }
+    const change = () => {
+      apply()
+      channel.postMessage(choice)
+    }
+
+    sync()
+    device.addEventListener('change', change)
+    addEventListener('pageshow', sync)
+    channel.addEventListener('message', (event) => {
+      choice = event.data || choice
+      apply()
+    })
+    document.addEventListener('click', (event) => {
+      if (!event.target.closest('[data-theme-toggle]')) return
+      choice = isDark() ? 'light' : 'dark'
+      try {
+        localStorage.setItem('theme', choice)
+      } catch {}
+      change()
+    })
+    </script>
+    <noscript>
+      <style is:inline>
+      [data-theme-toggle] {
+        display: none;
+      }
+      </style>
+    </noscript>
     <meta name="author" content={site.author}>
     <meta name="description" content={description}>
     <meta name="robots" content={robots}>

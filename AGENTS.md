@@ -46,7 +46,7 @@ Hero summary: Hire a full-stack engineer who can take your product from Figma to
 - `404`: not-found page, `noindex`.
 - New pages go in `src/pages/` and use `Layout.astro` with their own `title` and `description`.
 
-Navigation: name and role, links to Services, Work, Experience, Skills, and Contact, plus a "Download resume" button.
+Navigation: name and role, links to Services, Work, Experience, Skills, and Contact, plus a light/dark button and a "Download resume" button.
 
 Hero: greeting line, headline, summary, "See the results" and "Download resume" buttons, a highlights carousel with two floating stat cards, and a technologies row. No personal photo.
 
@@ -69,11 +69,17 @@ Roles, newest first. Detailed bullets are in `src/lib/content.ts`.
 
 ## Design
 
-- Light theme: white page background, white cards, near-black text, one accent color (`--color-brand: #003ed1`)
-- Gradients are allowed (brand-to-primary on highlight cards, soft radial glows on the page background)
+- Two themes, light and dark. The site follows the device setting until the visitor uses the button in the header, then remembers that choice
+- Light theme: white page background, white cards, near-black text, one accent color (`#003ed1`)
+- Dark theme: blue-black page background (`#0a0e17`, also `themeColorDark` in `src/lib/site.ts`), slightly lighter cards (`#121824`), near-white text, a lighter blue accent for text (`#75a3f9`)
+- Highlight cards stay `#003ed1` with white text in both themes (`--color-brand-fill`). The resume QR code stays dark on white, so phones can scan it
+- Theme colors are variables in `src/styles/global.css` (`:root` for light, `.dark` for dark). Use their classes (`bg-background`, `bg-card`, `border-muted`, `text-primary`, `text-brand`) instead of fixed colors such as `bg-white`, and check changes in both themes
+- The inline script in `Layout.astro` sets the theme before the first paint. Keep it inline, or the wrong theme flashes on load
+- Black technology logos are inverted in dark mode. Add new ones to `BLACK_LOGOS` in `src/lib/icon-files.ts`
+- Gradients are allowed (`from-brand-fill to-brand-deep` on highlight cards, soft radial glows on the page background)
 - Font: Roboto (variable) for headings and body
 - Rounded cards, subtle borders, soft shadows. No stock illustrations
-- Contrast at least 4.5:1, visible focus states, buttons at least 44px
+- Contrast at least 4.5:1 in both themes, visible focus states, buttons at least 44px
 - Content width and side padding come from `src/components/layout/Container.astro`
 - Desktop around 1440px. Stack on tablet and phone with no horizontal scroll
 

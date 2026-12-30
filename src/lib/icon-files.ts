@@ -4,6 +4,8 @@ import { resolveTechnologyIcon } from '@/lib/technologies'
 /**
  * Full-colour devicon logos with SVG markup larger than this are served as
  * cached files (`/icons/<name>.svg`) instead of being inlined into every page.
+ * So are logos with gradients or masks (`url(#…)`) of any size: inlined, they
+ * lose them when the first copy on the page is hidden, as it is on phones.
  * Icons that use `currentColor` always stay inline so they keep inheriting text colour.
  */
 const INLINE_LIMIT = 8000
@@ -17,9 +19,8 @@ export const getIconFile = (icon: string) => {
   if (set !== 'devicon' || !name) return undefined
 
   const body = getDeviconData(name)?.body
-  if (!body || body.length <= INLINE_LIMIT || body.includes('currentColor')) {
-    return undefined
-  }
+  if (!body || body.includes('currentColor')) return undefined
+  if (body.length <= INLINE_LIMIT && !body.includes('url(#')) return undefined
 
   return `/icons/${name}.svg`
 }
@@ -36,3 +37,16 @@ export const getIconFileSvg = (name: string) => {
 
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${left} ${top} ${width} ${height}">${data.body}</svg>`
 }
+
+/** Black logos disappear on dark chips, so dark mode inverts them. Add new black logos here. */
+const BLACK_LOGOS = [
+  'cursor',
+  'github',
+  'nextjs',
+  'oauth',
+  'prisma',
+  'vercel',
+  'wordpress',
+]
+
+export const isBlackLogo = (icon: string) => BLACK_LOGOS.includes(icon)
